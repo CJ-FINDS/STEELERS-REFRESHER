@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process Related Refresher</title>
+
+<style>
+:root {
+    --olive: #094A42;
+    --porcelain: #F5F5F5;
+    --deep-green: #094A42;
+    --white: #FFFFFF;
+    --dark: #1A1A1A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--porcelain);
+    color: var(--dark);
+    min-height: 100vh;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* HEADER */
+
+header {
+    background: var(--olive);
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #D9DDCF;
+}
+
+.header-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* MAIN */
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 45px auto;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 29px;
+    margin-bottom: 12px;
+    color: var(--olive);
+}
+
+h2 {
+    color: var(--olive);
+    margin-bottom: 15px;
+}
+
+p {
+    line-height: 1.6;
+    color: #62675E;
+    margin-bottom: 15px;
+}
+
+.eyebrow {
+    color: var(--deep-green);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+/* INPUTS */
+
+.input-group {
+    margin: 18px 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #D4D7CE;
+    border-radius: 8px;
+    outline: none;
+    background: #FAFAF8;
+    color: var(--dark);
+}
+
+input:focus, textarea:focus {
+    border-color: var(--deep-green);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 155px;
+    line-height: 1.6;
+}
+
+/* BUTTONS */
+
+.btn {
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.primary {
+    background: var(--deep-green);
+    color: white;
+}
+
+.secondary {
+    background: var(--olive);
+    color: white;
+}
+
+.outline {
+    border: 1px solid var(--olive);
+    color: var(--olive);
+    background: white;
+}
+
+.text-button {
+    background: none;
+    color: var(--deep-green);
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.center {
+    text-align: center;
+}
+
+.error {
+    color: #C0392B;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.score-label {
+    background: var(--porcelain);
+    padding: 10px 16px;
+    display: inline-block;
+    border-radius: 20px;
+    color: var(--olive);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* DASHBOARD */
+
+.welcome-box {
+    background: var(--olive);
+    color: white;
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+.welcome-box h1 {
+    color: white;
+}
+
+.welcome-box p {
+    color: #E4E3DE;
+}
+
+.info-box {
+    background: var(--porcelain);
+    border-left: 5px solid var(--deep-green);
+    padding: 18px;
+    border-radius: 5px;
+    margin: 20px 0;
+}
+
+/* QUESTION */
+
+.question-number {
+    color: var(--deep-green);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.question-text {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--dark);
+    margin: 20px 0;
+}
+
+.instruction {
+    font-size: 13px;
+    background: var(--porcelain);
+    padding: 14px;
+    border-radius: 8px;
+}
+
+/* LEADERBOARD */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 15px 10px;
+    text-align: left;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+th {
+    background: var(--olive);
+    color: white;
+    font-size: 13px;
+}
+
+td {
+    font-size: 14px;
+}
+
+.rank {
+    font-weight: bold;
+    color: var(--deep-green);
+}
+
+.medal {
+    font-size: 19px;
+}
+
+/* CELEBRATION */
+
+.celebration {
+    position: relative;
+    overflow: hidden;
+}
+
+.celebration h1 {
+    font-size: 34px;
+}
+
+.big-score {
+    font-size: 55px;
+    font-weight: bold;
+    color: var(--deep-green);
+    margin: 20px 0;
+}
+
+.confetti {
+    position: fixed;
+    width: 9px;
+    height: 13px;
+    top: 50%;
+    left: 50%;
+    z-index: 1000;
+    pointer-events: none;
+    animation: explode 1.8s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0,0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x),var(--y)) rotate(720deg) scale(0);
+        opacity: 0;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+    color: #73796E;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 17px 5%;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .header-label {
+        font-size: 9px;
+    }
+
+    .container {
+        margin: 25px auto;
+    }
+
+    .card {
+        padding: 23px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    th, td {
+        padding: 12px 6px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PROCESS <span>REFRESHER</span></div>
+    <div class="header-label">LEARN • REFRESH • IMPROVE</div>
+</header>
+
+<main class="container">
+
+<!-- LOGIN PAGE -->
+
+<section id="loginPage" class="card">
+    <div class="eyebrow">WELCOME BACK</div>
+    <h1>Process Related Refresher</h1>
+    <p>Test your knowledge. Refresh your process. Stay on track.</p>
+
+    <div class="input-group">
+        <label>Username / Agent Name</label>
+        <input id="loginName" type="text"
+        placeholder="Enter your name">
+    </div>
+
+    <div class="input-group">
+        <label>Password</label>
+        <input id="loginPassword" type="password"
+        placeholder="Enter your password">
+    </div>
+
+    <button class="btn primary" onclick="login()">
+        LOGIN
+    </button>
+
+    <div id="loginError" class="error"></div>
+
+    <div class="center">
+        <p>Don't have an account yet?</p>
+        <button class="text-button"
+        onclick="showPage('registerPage')">
+            CREATE AN ACCOUNT
+        </button>
+    </div>
+</section>
+
+<!-- REGISTER PAGE -->
+
+<section id="registerPage" class="card hidden">
+    <div class="eyebrow">NEW PARTICIPANT</div>
+    <h1>Create Your Account</h1>
+    <p>Enter your name and create a password to get started.</p>
+
+    <div class="input-group">
+        <label>Full Name / Agent Name</label>
+        <input id="registerName" type="text"
+        placeholder="Enter your name">
+    </div>
+
+    <div class="input-group">
+        <label>Create Password</label>
+        <input id="registerPassword" type="password"
+        placeholder="Create your password">
+    </div>
+
+    <button class="btn primary" onclick="register()">
+        CREATE ACCOUNT
+    </button>
+
+    <div id="registerError" class="error"></div>
+
+    <div class="center">
+        <button class="text-button"
+        onclick="showPage('loginPage')">
+            BACK TO LOGIN
+        </button>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboardPage" class="hidden">
+
+    <div class="welcome-box">
+        <div class="eyebrow" style="color:#E4E3DE">
+            YOUR DAILY KNOWLEDGE CHECK
+        </div>
+        <h1 id="welcomeName">Welcome!</h1>
+        <p>Ready to refresh your knowledge today?</p>
+    </div>
+
+    <div class="card">
+        <h2>Today's Refresher</h2>
+        <p>
+            A quick knowledge check designed to reinforce
+            your understanding of our processes and
+            troubleshooting procedures.
+        </p>
+
+        <div class="info-box">
+            <strong>DAILY TRICKY QUESTION</strong>
+            <p style="margin:8px 0 0">
+                One question. Multiple possible answers.
+                Every correct answer earns one point.
+            </p>
+        </div>
+
+        <button class="btn primary" onclick="startQuiz()">
+            START REFRESHER
+        </button>
+
+        <button class="btn outline" onclick="showRanking()">
+            SEE RANKING
+        </button>
+
+        <button class="btn outline" onclick="logout()">
+            LOG OUT
+        </button>
+    </div>
+</section>
+
+<!-- QUESTION PAGE -->
+
+<section id="questionPage" class="card hidden">
+
+    <div class="eyebrow">DAILY TRICKY QUESTION</div>
+
+    <div class="score-label">MAXIMUM SCORE: 7 POINTS</div>
+
+    <div class="question-number">QUESTION 01</div>
+
+    <h2>Customer Receiving Issues – OXC Webmail</h2>
+
+    <div class="question-text">
+        Customer is having receiving issues with their
+        OXC webmail. You already checked the DNS records
+        and they are accurate and propagating.
+
+        <br><br>
+
+        <strong>
+        What are the other things that you would need
+        to check to uncover the root cause?
+        </strong>
+
+        <br><br>
+
+        Name as many as you can.
+    </div>
+
+    <div class="instruction">
+        <strong>INSTRUCTIONS:</strong><br>
+        Type your answers in the box below. You may enter
+        multiple answers separated by commas or on
+        separate lines. Each correct answer is worth
+        1 point.
+    </div>
+
+    <div class="input-group">
+        <label>Your Answers</label>
+        <textarea id="userAnswers"
+        placeholder="Example:
+Check email forwarding
+Check storage
+Check filter rules"></textarea>
+    </div>
+
+    <button class="btn primary" onclick="submitQuiz()">
+        SUBMIT ANSWERS
+    </button>
+
+    <button class="btn outline" onclick="backToDashboard()">
+        BACK TO DASHBOARD
+    </button>
+
+    <div id="questionError" class="error"></div>
+</section>
+
+<!-- CELEBRATION PAGE -->
+
+<section id="resultPage" class="card center celebration hidden">
+
+    <div class="eyebrow">REFRESHER COMPLETED</div>
+
+    <h1>Hoorayy!</h1>
+    <h2>Thanks for participating!</h2>
+
+    <p>You have successfully completed today's refresher.</p>
+
+    <div class="big-score" id="finalScore">0 / 7</div>
+
+    <p id="scoreMessage">Keep learning and improving!</p>
+
+    <button class="btn primary" onclick="showRanking()">
+        SEE RANKING
+    </button>
+
+    <button class="btn outline" onclick="showPage('dashboardPage')">
+        BACK TO HOME
+    </button>
+
+</section>
+
+<!-- LEADERBOARD -->
+
+<section id="rankingPage" class="card hidden">
+
+    <div class="eyebrow">PARTICIPANT PERFORMANCE</div>
+    <h1>Leaderboard</h1>
+
+    <p>See how everyone performed in today's refresher.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>RANK</th>
+                <th>AGENT NAME</th>
+                <th>SCORE</th>
+            </tr>
+        </thead>
+        <tbody id="rankingBody"></tbody>
+    </table>
+
+    <div id="emptyRanking" class="center hidden">
+        <p>No participants have submitted their scores yet.</p>
+    </div>
+
+    <button class="btn primary" onclick="showPage('dashboardPage')">
+        BACK TO HOME
+    </button>
+
+</section>
+
+</main>
+
+<footer>
+    PROCESS RELATED REFRESHER © 2026
+    <br>
+    Continuous Learning. Better Customer Experience.
+</footer>
+
+<script>
+
+/* ACCOUNT SYSTEM - TEMPORARY DEMO ONLY */
+
+let currentUser = null;
+
+function getAccounts() {
+    return JSON.parse(localStorage.getItem("refresherAccounts") || "[]");
+}
+
+function saveAccounts(accounts) {
+    localStorage.setItem("refresherAccounts", JSON.stringify(accounts));
+}
+
+function showPage(pageId) {
+    document.querySelectorAll("main section").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    document.getElementById(pageId).classList.remove("hidden");
+    window.scrollTo(0, 0);
+}
+
+function register() {
+    const name = document.getElementById("registerName").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    const error = document.getElementById("registerError");
+    error.textContent = "";
+
+    if (!name || !password.trim()) {
+        error.textContent = "Please enter your name and a non-blank password.";
+        return;
+    }
+
+    const accounts = getAccounts();
+
+    const exists = accounts.some(account =>
+        account.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if (exists) {
+        error.textContent = "This username is already registered.";
+        return;
+    }
+
+    accounts.push({
+        name: name,
+        password: password
+    });
+
+    saveAccounts(accounts);
+
+    alert("Account created successfully! You may now log in.");
+
+    document.getElementById("registerName").value = "";
+    document.getElementById("registerPassword").value = "";
+
+    showPage("loginPage");
+}
+
+function login() {
+    const name = document.getElementById("loginName").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const error = document.getElementById("loginError");
+    error.textContent = "";
+
+    if (!name || !password) {
+        error.textContent = "Please enter your username and password.";
+        return;
+    }
+
+    const accounts = getAccounts();
+
+    const account = accounts.find(account =>
+        account.name.toLowerCase() === name.toLowerCase() &&
+        account.password === password
+    );
+
+    if (!account) {
+        error.textContent = "Incorrect username or password.";
+        return;
+    }
+
+    currentUser = account.name;
+
+    document.getElementById("welcomeName").textContent =
+        "Welcome, " + currentUser + "!";
+
+    showPage("dashboardPage");
+}
+
+function logout() {
+    currentUser = null;
+    document.getElementById("loginPassword").value = "";
+    showPage("loginPage");
+}
+
+/* QUESTION AND ANSWER SYSTEM */
+
+const correctAnswers = [
+    ["check email forwarding", "email forwarding"],
+    ["check filter rules", "filter rules", "email filters", "filter settings"],
+    ["check permissions", "permissions", "email permissions"],
+    ["check domain whois lock status", "domain whois lock status", "whois lock status", "domain lock status"],
+    ["confirm ask verify if sender is getting an error when sending them an email",
+     "confirm if sender is getting an error",
+     "ask sender if they are getting an error",
+     "verify sender error",
+     "check sender error",
+     "sender receiving an error",
+     "ask for sender's bounceback",
+     "sender bounceback"],
+    ["check pop email server settings setup", "pop email server settings", "pop settings", "pop server settings", "check pop settings"],
+    ["check storage", "storage", "mailbox storage", "email storage", "mailbox quota", "mailbox full"]
+];
+
+function startQuiz() {
+    document.getElementById("userAnswers").value = "";
+    document.getElementById("questionError").textContent = "";
+    showPage("questionPage");
+}
+
+function normalize(text) {
+    return text.toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function calculateScore(input) {
+
+    const entries = input.split(/[\n,;]+/)
+        .map(answer => normalize(answer))
+        .filter(answer => answer.length > 0);
+
+    let score = 0;
+
+    correctAnswers.forEach(aliases => {
+
+        const matched = entries.some(entry => {
+            return aliases.some(alias => {
+                const normalizedAlias = normalize(alias);
+
+                return entry === normalizedAlias ||
+                    (entry.length >= 9 &&
+                    normalizedAlias.includes(entry));
+            });
+        });
+
+        if (matched) {
+            score++;
+        }
+    });
+
+    return score;
+}
+
+function submitQuiz() {
+
+    if (!currentUser) {
+        showPage("loginPage");
+        return;
+    }
+
+    const input = document.getElementById("userAnswers").value.trim();
+
+    if (!input) {
+        document.getElementById("questionError").textContent =
+            "Please enter at least one answer before submitting.";
+        return;
+    }
+
+    const score = calculateScore(input);
+
+    document.getElementById("finalScore").textContent = score + " / 7";
+
+    let message = "";
+
+    if (score === 7) {
+        message = "Excellent! You've mastered today's process!";
+    } else if (score >= 5) {
+        message = "Great job! You have a good understanding of the process.";
+    } else if (score >= 3) {
+        message = "Good effort! A little more review will help.";
+    } else {
+        message = "Keep practicing! Every refresher is an opportunity to learn.";
+    }
+
+    document.getElementById("scoreMessage").textContent = message;
+
+    saveScore(currentUser, score);
+
+    showPage("resultPage");
+    launchConfetti();
+}
+
+/* RANKING SYSTEM */
+
+function getScores() {
+    return JSON.parse(localStorage.getItem("refresherScores") || "[]");
+}
+
+function saveScore(name, score) {
+
+    let scores = getScores();
+
+    const existing = scores.find(item =>
+        item.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if (existing) {
+        existing.score = score;
+    } else {
+        scores.push({
+            name: name,
+            score: score
+        });
+    }
+
+    localStorage.setItem("refresherScores", JSON.stringify(scores));
+}
+
+function showRanking() {
+
+    const scores = getScores();
+
+    scores.sort((a, b) => b.score - a.score);
+
+    const body = document.getElementById("rankingBody");
+    const empty = document.getElementById("emptyRanking");
+
+    body.innerHTML = "";
+
+    if (scores.length === 0) {
+        empty.classList.remove("hidden");
+    } else {
+        empty.classList.add("hidden");
+
+        scores.forEach((item, index) => {
+
+            const rank = index + 1;
+
+            let medal = rank === 1 ? "🥇" :
+                        rank === 2 ? "🥈" :
+                        rank === 3 ? "🥉" : rank;
+
+            const row = document.createElement("tr");
+
+            const rankCell = document.createElement("td");
+            rankCell.className = "rank";
+            rankCell.textContent = medal;
+
+            const nameCell = document.createElement("td");
+            nameCell.textContent = item.name;
+
+            const scoreCell = document.createElement("td");
+            scoreCell.textContent = item.score + " / 7";
+
+            row.append(rankCell, nameCell, scoreCell);
+            body.appendChild(row);
+        });
+    }
+
+    showPage("rankingPage");
+}
+
+/* CONFETTI ANIMATION */
+
+function launchConfetti() {
+
+    const colors = [
+        "#4B5A3C",
+        "#0F5B4A",
+        "#E4E3DE",
+        "#D6A84F",
+        "#FFFFFF"
+    ];
+
+    for (let i = 0; i < 110; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 100 + Math.random() * 400;
+
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+
+        piece.style.setProperty("--x", x + "px");
+        piece.style.setProperty("--y", y + "px");
+
+        piece.style.animationDelay = Math.random() * 0.3 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 2500);
+    }
+}
+
+function backToDashboard() {
+    showPage("dashboardPage");
+}
+
+</script>
+
+</body>
+</html>
+```
