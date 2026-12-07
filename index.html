@@ -933,11 +933,16 @@ function backToDashboard() {
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
     import {
-        getFirestore,
-        doc,
-        setDoc,
-        getDoc
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    getFirestore,
+    doc,
+    setDoc,
+    getDoc,
+    getDocs,
+    collection,
+    query,
+    orderBy,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
     // KEEP YOUR EXISTING FIREBASE CONFIGURATION HERE
     const firebaseConfig = {
@@ -1032,6 +1037,34 @@ function backToDashboard() {
         showPage("loginPage");
     };
 
+    // SAVE AGENT SCORE TO FIRESTORE
+window.firebaseSaveScore = async function (name, score) {
+    const user = auth.currentUser;
+
+    if (!user) {
+        throw new Error("No authenticated user.");
+    }
+
+    await setDoc(doc(db, "scores", user.uid), {
+        uid: user.uid,
+        name: name,
+        score: score,
+        updatedAt: serverTimestamp()
+    });
+};
+
+// GET SHARED LEADERBOARD
+window.firebaseGetScores = async function () {
+    const scoresQuery = query(
+        collection(db, "scores"),
+        orderBy("score", "desc")
+    );
+
+    const snapshot = await getDocs(scoresQuery);
+
+    return snapshot.docs.map(document => document.data());
+};
+    
     console.log("Firebase connected successfully!");
 </script>
 </body>
