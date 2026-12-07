@@ -769,7 +769,7 @@ function calculateScore(input) {
     return score;
 }
 
-function submitQuiz() {
+async function submitQuiz() {
 
     if (!currentUser) {
         showPage("loginPage");
@@ -802,7 +802,14 @@ function submitQuiz() {
 
     document.getElementById("scoreMessage").textContent = message;
 
-    saveScore(currentUser, score);
+    try {
+    await window.firebaseSaveScore(currentUser, score);
+} catch (error) {
+    document.getElementById("questionError").textContent =
+        "Unable to save your score. Please try again.";
+    console.error(error);
+    return;
+}
 
     showPage("resultPage");
     launchConfetti();
@@ -834,7 +841,53 @@ function saveScore(name, score) {
     localStorage.setItem("refresherScores", JSON.stringify(scores));
 }
 
-function showRanking() {
+async function showRanking() {
+    const body = document.getElementById("rankingBody");
+    const empty = document.getElementById("emptyRanking");
+
+    body.innerHTML = "";
+
+    try {
+        const scores = await window.firebaseGetScores();
+
+        scores.sort((a, b) => b.score - a.score);
+
+        if (scores.length === 0) {
+            empty.classList.remove("hidden");
+        } else {
+            empty.classList.add("hidden");
+
+            scores.forEach((item, index) => {
+                const rank = index + 1;
+
+                let medal = rank === 1 ? "🥇" :
+                            rank === 2 ? "🥈" :
+                            rank === 3 ? "🥉" : rank;
+
+                const row = document.createElement("tr");
+
+                const rankCell = document.createElement("td");
+                rankCell.className = "rank";
+                rankCell.textContent = medal;
+
+                const nameCell = document.createElement("td");
+                nameCell.textContent = item.name;
+
+                const scoreCell = document.createElement("td");
+                scoreCell.textContent = item.score + " / 7";
+
+                row.append(rankCell, nameCell, scoreCell);
+                body.appendChild(row);
+            });
+        }
+
+        showPage("rankingPage");
+
+    } catch (error) {
+        console.error("Leaderboard error:", error);
+        alert("Unable to load the leaderboard. Please try again.");
+    }
+}
 
     const scores = getScores();
 
