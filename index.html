@@ -379,9 +379,9 @@ footer {
     <p>Test your knowledge. Refresh your process. Stay on track.</p>
 
     <div class="input-group">
-        <label>Username / Agent Name</label>
-        <input id="loginName" type="text"
-        placeholder="Enter your name">
+        <label>Email Address</label>
+        <input id="loginEmail" type="email"
+        placeholder="Enter your email address">
     </div>
 
     <div class="input-group">
@@ -390,9 +390,9 @@ footer {
         placeholder="Enter your password">
     </div>
 
-    <button class="btn primary" onclick="login()">
-        LOGIN
-    </button>
+    <button class="btn primary" onclick="firebaseLogin()">
+    LOGIN
+</button>
 
     <div id="loginError" class="error"></div>
 
@@ -419,14 +419,20 @@ footer {
     </div>
 
     <div class="input-group">
+    <label>Email Address</label>
+    <input id="registerEmail" type="email"
+    placeholder="Enter your email address">
+    </div>
+
+    <div class="input-group">
         <label>Create Password</label>
         <input id="registerPassword" type="password"
         placeholder="Create your password">
     </div>
 
-    <button class="btn primary" onclick="register()">
-        CREATE ACCOUNT
-    </button>
+    <button class="btn primary" onclick="firebaseRegister()">
+    CREATE ACCOUNT
+</button>
 
     <div id="registerError" class="error"></div>
 
@@ -474,9 +480,9 @@ footer {
             SEE RANKING
         </button>
 
-        <button class="btn outline" onclick="logout()">
-            LOG OUT
-        </button>
+       <button class="btn outline" onclick="firebaseLogout()">
+    LOG OUT
+</button>
     </div>
 </section>
 
@@ -605,6 +611,10 @@ Check filter rules"></textarea>
 /* ACCOUNT SYSTEM - TEMPORARY DEMO ONLY */
 
 let currentUser = null;
+
+function setCurrentUser(user) {
+    currentUser = user;
+}
 
 function getAccounts() {
     return JSON.parse(localStorage.getItem("refresherAccounts") || "[]");
@@ -913,40 +923,117 @@ function backToDashboard() {
 </script>
 
 <script type="module">
-  // Firebase SDK imports
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-  // Authentication
-  import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import {
+        getAuth,
+        createUserWithEmailAndPassword,
+        signInWithEmailAndPassword,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-  // Cloud Firestore
-  import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import {
+        getFirestore,
+        doc,
+        setDoc,
+        getDoc
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-  // Your existing Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyDHNzltIzymgYNK8dlQFd1SZth0YsmAz-A",
-    authDomain: "refresher-36b7d.firebaseapp.com",
-    projectId: "refresher-36b7d",
-    storageBucket: "refresher-36b7d.firebasestorage.app",
-    messagingSenderId: "743675354564",
-    appId: "1:743675354564:web:4e2a61644892a069631891"
-  };
+    // KEEP YOUR EXISTING FIREBASE CONFIGURATION HERE
+    const firebaseConfig = {
+        // Copy your existing configuration values here.
+    };
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-  // Initialize Authentication and Firestore
-  const auth = getAuth(app);
-  const db = getFirestore(app);
+    // REGISTRATION
+    window.firebaseRegister = async function () {
+        const name = document.getElementById("registerName").value.trim();
+        const email = document.getElementById("registerEmail").value.trim();
+        const password = document.getElementById("registerPassword").value;
 
-  // Make Firebase services accessible to other scripts
-  window.firebaseApp = app;
-  window.firebaseAuth = auth;
-  window.firebaseDB = db;
+        const error = document.getElementById("registerError");
+        error.textContent = "";
 
-  console.log("Firebase connected successfully!");
+        if (!name || !email || !password.trim()) {
+            error.textContent = "Please complete all fields.";
+            return;
+        }
+
+        try {
+            const result = await createUserWithEmailAndPassword(
+                auth, email, password
+            );
+
+            await setDoc(doc(db, "agents", result.user.uid), {
+                name: name,
+                email: email,
+                createdAt: new Date().toISOString()
+            });
+
+            alert("Account created successfully! You may now log in.");
+
+            document.getElementById("registerName").value = "";
+            document.getElementById("registerEmail").value = "";
+            document.getElementById("registerPassword").value = "";
+
+            showPage("loginPage");
+
+        } catch (err) {
+            error.textContent = err.message;
+        }
+    };
+
+    // LOGIN
+    window.firebaseLogin = async function () {
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        const error = document.getElementById("loginError");
+        error.textContent = "";
+
+        if (!email || !password) {
+            error.textContent = "Please enter your email and password.";
+            return;
+        }
+
+        try {
+            const result = await signInWithEmailAndPassword(
+                auth, email, password
+            );
+
+            const profile = await getDoc(
+                doc(db, "agents", result.user.uid)
+            );
+
+            const agentName = profile.exists()
+                ? profile.data().name
+                : email;
+
+            setCurrentUser(agentName);
+
+            document.getElementById("welcomeName").textContent =
+                "Welcome, " + agentName + "!";
+
+            showPage("dashboardPage");
+
+        } catch (err) {
+            error.textContent = "Incorrect email or password.";
+        }
+    };
+
+    // LOGOUT
+    window.firebaseLogout = async function () {
+        await signOut(auth);
+        setCurrentUser(null);
+        document.getElementById("loginPassword").value = "";
+        showPage("loginPage");
+    };
+
+    console.log("Firebase connected successfully!");
 </script>
-
 </body>
 </html>
 ```
