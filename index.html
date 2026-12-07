@@ -19,6 +19,8 @@
     padding: 0;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: normal;
 }
 
 body {
@@ -122,8 +124,8 @@ p {
 label {
     display: block;
     margin-bottom: 8px;
-    font-weight: bold;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: normal;
 }
 
 input, textarea {
@@ -151,7 +153,8 @@ textarea {
 .btn {
     padding: 14px 22px;
     border-radius: 8px;
-    font-weight: bold;
+    font-size: 15px;
+    font-weight: normal;
     width: 100%;
     margin-top: 12px;
 }
@@ -236,10 +239,15 @@ textarea {
 }
 
 .question-text {
-    font-size: 19px;
+    font-size: 15px;
     line-height: 1.6;
     color: var(--dark);
     margin: 20px 0;
+    font-weight: normal;
+}
+
+.question-text strong {
+    font-weight: bold;
 }
 
 .instruction {
@@ -526,7 +534,7 @@ footer {
     <div class="input-group">
         <label>Your Answers</label>
         <textarea id="userAnswers"
-        placeholder="Example:
+placeholder="Type your answers here. You may enter multiple answers, separated by commas or on separate lines."></textarea>
 Check email forwarding
 Check storage
 Check filter rules"></textarea>
