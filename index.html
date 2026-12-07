@@ -387,6 +387,7 @@ footer {
     <div class="input-group">
         <label>Password</label>
         <input id="loginPassword" type="password"
+        <p id="loginError" class="error"></p>
         placeholder="Enter your password">
     </div>
 
@@ -1077,9 +1078,9 @@ function backToDashboard() {
 
             showPage("dashboardPage");
 
-        } catch (err) {
-            error.textContent = "Incorrect email or password.";
-        }
+        } } catch (err) {
+    error.textContent = "Incorrect email or password.";
+}
     };
 
     // LOGOUT
