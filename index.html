@@ -387,15 +387,14 @@ footer {
     <div class="input-group">
         <label>Password</label>
         <input id="loginPassword" type="password"
-        <p id="loginError" class="error"></p>
         placeholder="Enter your password">
+
+        <p id="loginError" class="error"></p>
     </div>
 
     <button class="btn primary" onclick="firebaseLogin()">
     LOGIN
 </button>
-
-    <div id="loginError" class="error"></div>
 
     <div class="center">
         <p>Don't have an account yet?</p>
@@ -890,48 +889,6 @@ async function showRanking() {
     }
 }
 
-    const scores = getScores();
-
-    scores.sort((a, b) => b.score - a.score);
-
-    const body = document.getElementById("rankingBody");
-    const empty = document.getElementById("emptyRanking");
-
-    body.innerHTML = "";
-
-    if (scores.length === 0) {
-        empty.classList.remove("hidden");
-    } else {
-        empty.classList.add("hidden");
-
-        scores.forEach((item, index) => {
-
-            const rank = index + 1;
-
-            let medal = rank === 1 ? "🥇" :
-                        rank === 2 ? "🥈" :
-                        rank === 3 ? "🥉" : rank;
-
-            const row = document.createElement("tr");
-
-            const rankCell = document.createElement("td");
-            rankCell.className = "rank";
-            rankCell.textContent = medal;
-
-            const nameCell = document.createElement("td");
-            nameCell.textContent = item.name;
-
-            const scoreCell = document.createElement("td");
-            scoreCell.textContent = item.score + " / 7";
-
-            row.append(rankCell, nameCell, scoreCell);
-            body.appendChild(row);
-        });
-    }
-
-    showPage("rankingPage");
-}
-
 /* CONFETTI ANIMATION */
 
 function launchConfetti() {
@@ -998,14 +955,20 @@ function backToDashboard() {
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-    // KEEP YOUR EXISTING FIREBASE CONFIGURATION HERE
-    const firebaseConfig = {
-        // Copy your existing configuration values here.
-    };
+// FIREBASE CONFIGURATION
+const firebaseConfig = {
+    apiKey: "AIzaSyDHNzltIzymgYNK8dlQFd1SZth0YsmAz-A",
+    authDomain: "refresher-36b7d.firebaseapp.com",
+    projectId: "refresher-36b7d",
+    storageBucket: "refresher-36b7d.firebasestorage.app",
+    messagingSenderId: "743675354564",
+    appId: "1:743675354564:web:4e2a61644892a069631891"
+};
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+// INITIALIZE FIREBASE
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
     // REGISTRATION
     window.firebaseRegister = async function () {
@@ -1078,9 +1041,9 @@ function backToDashboard() {
 
             showPage("dashboardPage");
 
-        } } catch (err) {
-    error.textContent = "Incorrect email or password.";
-}
+          } catch (err) {
+            error.textContent = "Incorrect email or password.";
+        }
     };
 
     // LOGOUT
@@ -1123,4 +1086,3 @@ window.firebaseGetScores = async function () {
 </script>
 </body>
 </html>
-```
