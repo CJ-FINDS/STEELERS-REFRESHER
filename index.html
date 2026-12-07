@@ -912,6 +912,41 @@ function backToDashboard() {
 
 </script>
 
+<script type="module">
+  // Firebase SDK imports
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+  // Authentication
+  import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+  // Cloud Firestore
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  // Your existing Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyDHNzltIzymgYNK8dlQFd1SZth0YsmAz-A",
+    authDomain: "refresher-36b7d.firebaseapp.com",
+    projectId: "refresher-36b7d",
+    storageBucket: "refresher-36b7d.firebasestorage.app",
+    messagingSenderId: "743675354564",
+    appId: "1:743675354564:web:4e2a61644892a069631891"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+
+  // Initialize Authentication and Firestore
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // Make Firebase services accessible to other scripts
+  window.firebaseApp = app;
+  window.firebaseAuth = auth;
+  window.firebaseDB = db;
+
+  console.log("Firebase connected successfully!");
+</script>
+
 </body>
 </html>
 ```
