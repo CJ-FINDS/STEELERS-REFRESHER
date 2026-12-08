@@ -423,9 +423,7 @@
 <!-- LOGIN PAGE -->
 
 <section id="loginPage" class="card">
-    <div class="eyebrow">WELCOME BACK</div>
     <h1>Process Related Refresher</h1>
-    <p>Test your knowledge. Refresh your process. Stay on track.</p>
 
     <div class="input-group">
         <label>Email Address</label>
@@ -446,7 +444,6 @@
 </button>
 
     <div class="center">
-        <p>Don't have an account yet?</p>
         <button class="text-button"
         onclick="showPage('registerPage')">
             CREATE AN ACCOUNT
@@ -459,12 +456,23 @@
 <section id="registerPage" class="card hidden">
     <div class="eyebrow">NEW PARTICIPANT</div>
     <h1>Create Your Account</h1>
-    <p>Enter your name and create a password to get started.</p>
-
     <div class="input-group">
-        <label>Full Name / Agent Name</label>
-        <input id="registerName" type="text"
-        placeholder="Enter your name">
+        <label>Full Name</label>
+        
+<select id="registerName" required>
+    <option value="">Select your name</option>
+    <option value="Chino Albarracin">Chino Albarracin</option>
+    <option value="Blessy Anne Opamin">Blessy Anne Opamin</option>
+    <option value="Kint Mabayo">Kint Mabayo</option>
+    <option value="Dean John Mawili">Dean John Mawili</option>
+    <option value="Gestoni Cobar">Gestoni Cobar</option>
+    <option value="Archellie Recinto">Archellie Recinto</option>
+    <option value="Carla Lanada">Carla Lanada</option>
+    <option value="Dinece Ambra Estella">Dinece Ambra Estella</option>
+    <option value="Julie Luz Baloy">Julie Luz Baloy</option>
+    <option value="Mark Montano">Mark Montano</option>
+</select>
+
     </div>
 
     <div class="input-group">
@@ -539,56 +547,25 @@
 
 <section id="questionPage" class="card hidden">
 
-    <div class="eyebrow">DAILY TRICKY QUESTION</div>
+    <div class="eyebrow">DAILY REFRESHER</div>
 
-    <div class="score-label">MAXIMUM SCORE: 7 POINTS</div>
+    <h2 id="dailyQuestionTitle"></h2>
 
-    <div class="question-number">QUESTION 01</div>
-
-    <h2>Customer Receiving Issues – OXC Webmail</h2>
-
-    <div class="question-text">
-        Customer is having receiving issues with their
-        OXC webmail. You already checked the DNS records
-        and they are accurate and propagating.
-
-        <br><br>
-
-        <strong>
-        What are the other things that you would need
-        to check to uncover the root cause?
-        </strong>
-
-        <br><br>
-
-        Name as many as you can.
-    </div>
-
-    <div class="instruction">
-        <strong>INSTRUCTIONS:</strong><br>
-        Type your answers in the box below. You may enter
-        multiple answers separated by commas or on
-        separate lines. Each correct answer is worth
-        1 point.
-    </div>
+    <div class="question-text" id="dailyQuestionText"></div>
 
     <div class="input-group">
-      <label>Your Answers</label>
-      <textarea
-          id="userAnswers"
-          placeholder="Type your answers here. You may enter multiple answers, separated by commas or on separate lines."
-      ></textarea>
-  </div>
+        <textarea
+            id="userAnswers"
+            placeholder="Type your answers here..."
+        ></textarea>
+    </div>
 
     <button class="btn primary" onclick="submitQuiz()">
         SUBMIT ANSWERS
     </button>
 
-    <button class="btn outline" onclick="backToDashboard()">
-        BACK TO DASHBOARD
-    </button>
-
     <div id="questionError" class="error"></div>
+
 </section>
 
 <!-- CELEBRATION PAGE -->
@@ -623,16 +600,14 @@
     <div class="eyebrow">PARTICIPANT PERFORMANCE</div>
     <h1>Leaderboard</h1>
 
-    <p>See how everyone performed in today's refresher.</p>
-
     <table>
         <thead>
             <tr>
-                <th>RANK</th>
                 <th>AGENT NAME</th>
-                <th>SCORE</th>
+                <th>RUNNING SCORE</th>
             </tr>
         </thead>
+
         <tbody id="rankingBody"></tbody>
     </table>
 
@@ -659,6 +634,18 @@
 /* ACCOUNT SYSTEM - TEMPORARY DEMO ONLY */
 
 let currentUser = null;
+
+// DAILY REFRESHER SETTINGS
+window.DAILY_QUESTION = {
+    id: "2026-12-08",
+    title: "Customer Receiving Issues – OXC Webmail",
+    question: `Customer is having receiving issues with their OXC webmail. You already checked the DNS records and they are accurate and propagating.
+
+What are the other things that you would need to check to uncover the root cause?`,
+    maxScore: 7
+};
+
+const DAILY_QUESTION = window.DAILY_QUESTION;
 
 function setCurrentUser(user) {
     currentUser = user;
@@ -778,7 +765,15 @@ const correctAnswers = [
 
 function startQuiz() {
     document.getElementById("userAnswers").value = "";
+
     document.getElementById("questionError").textContent = "";
+
+    document.getElementById("dailyQuestionTitle").textContent =
+        DAILY_QUESTION.title;
+
+    document.getElementById("dailyQuestionText").textContent =
+        DAILY_QUESTION.question;
+
     showPage("questionPage");
 }
 
@@ -790,31 +785,26 @@ function normalize(text) {
 }
 
 function calculateScore(input) {
-
-    const entries = input.split(/[\n,;]+/)
+    const answers = input
+        .split(/[\n,;]+/)
         .map(answer => normalize(answer))
         .filter(answer => answer.length > 0);
 
     let score = 0;
 
-    correctAnswers.forEach(aliases => {
-
-        const matched = entries.some(entry => {
-            return aliases.some(alias => {
-                const normalizedAlias = normalize(alias);
-
-                return entry === normalizedAlias ||
-                    (entry.length >= 9 &&
-                    normalizedAlias.includes(entry));
-            });
-        });
+    correctAnswers.forEach(answerGroup => {
+        const matched = answers.some(answer =>
+            answerGroup.some(correct =>
+                answer.includes(normalize(correct))
+            )
+        );
 
         if (matched) {
             score++;
         }
     });
 
-    return score;
+    return Math.min(score, DAILY_QUESTION.maxScore);
 }
 
 async function submitQuiz() {
@@ -825,42 +815,54 @@ async function submitQuiz() {
     }
 
     const input = document.getElementById("userAnswers").value.trim();
+    const errorBox = document.getElementById("questionError");
 
     if (!input) {
-        document.getElementById("questionError").textContent =
+        errorBox.textContent =
             "Please enter at least one answer before submitting.";
         return;
     }
 
     const score = calculateScore(input);
+    const maxScore = DAILY_QUESTION.maxScore;
 
-    document.getElementById("finalScore").textContent = score + " / 7";
-
-    let message = "";
-
-    if (score === 7) {
-        message = "Excellent! You've mastered today's process!";
-    } else if (score >= 5) {
-        message = "Great job! You have a good understanding of the process.";
-    } else if (score >= 3) {
-        message = "Good effort! A little more review will help.";
-    } else {
-        message = "Keep practicing! Every refresher is an opportunity to learn.";
-    }
-
-    document.getElementById("scoreMessage").textContent = message;
+    errorBox.textContent = "";
 
     try {
-    await window.firebaseSaveScore(currentUser, score);
-} catch (error) {
-    document.getElementById("questionError").textContent =
-        "Unable to save your score. Please try again.";
-    console.error(error);
-    return;
-}
+        await window.firebaseSaveScore(currentUser, score);
 
-    showPage("resultPage");
-    launchConfetti();
+        document.getElementById("finalScore").textContent =
+            score + " / " + maxScore;
+
+        let message = "";
+
+        if (score === maxScore) {
+            message = "Excellent! You've mastered today's process!";
+        } else if (score >= maxScore * 0.7) {
+            message = "Great job! You have a good understanding of the process.";
+        } else if (score >= maxScore * 0.4) {
+            message = "Good effort! A little more review will help.";
+        } else {
+            message = "Keep practicing! Every refresher is an opportunity to learn.";
+        }
+
+        document.getElementById("scoreMessage").textContent = message;
+
+        showPage("resultPage");
+        launchConfetti();
+
+    } catch (error) {
+
+        console.error("Submission error:", error);
+
+        if (error.message.includes("already submitted")) {
+            errorBox.textContent =
+                "You have already submitted today's Daily Refresher.";
+        } else {
+            errorBox.textContent =
+                "Unable to save your submission. Please try again.";
+        }
+    }
 }
 
 /* RANKING SYSTEM */
@@ -898,33 +900,21 @@ async function showRanking() {
     try {
         const scores = await window.firebaseGetScores();
 
-        scores.sort((a, b) => b.score - a.score);
-
         if (scores.length === 0) {
             empty.classList.remove("hidden");
         } else {
             empty.classList.add("hidden");
 
-            scores.forEach((item, index) => {
-                const rank = index + 1;
-
-                let medal = rank === 1 ? "🥇" :
-                            rank === 2 ? "🥈" :
-                            rank === 3 ? "🥉" : rank;
-
+            scores.forEach(item => {
                 const row = document.createElement("tr");
-
-                const rankCell = document.createElement("td");
-                rankCell.className = "rank";
-                rankCell.textContent = medal;
 
                 const nameCell = document.createElement("td");
                 nameCell.textContent = item.name;
 
                 const scoreCell = document.createElement("td");
-                scoreCell.textContent = item.score + " / 7";
+                scoreCell.textContent = item.score;
 
-                row.append(rankCell, nameCell, scoreCell);
+                row.append(nameCell, scoreCell);
                 body.appendChild(row);
             });
         }
@@ -985,22 +975,24 @@ function backToDashboard() {
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
     import {
-        getAuth,
-        createUserWithEmailAndPassword,
-        signInWithEmailAndPassword,
-        signOut
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  deleteUser
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
     import {
-    getFirestore,
-    doc,
-    setDoc,
-    getDoc,
-    getDocs,
-    collection,
-    query,
-    orderBy,
-    serverTimestamp
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  getDocs,
+  collection,
+  query,
+  orderBy,
+  serverTimestamp,
+  runTransaction
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 // FIREBASE CONFIGURATION
@@ -1018,43 +1010,91 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-    // REGISTRATION
-    window.firebaseRegister = async function () {
-        const name = document.getElementById("registerName").value.trim();
-        const email = document.getElementById("registerEmail").value.trim();
-        const password = document.getElementById("registerPassword").value;
+    
+// REGISTRATION WITH UNIQUE AGENT NAME
+window.firebaseRegister = async function () {
 
-        const error = document.getElementById("registerError");
-        error.textContent = "";
+    const name = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
 
-        if (!name || !email || !password.trim()) {
-            error.textContent = "Please complete all fields.";
-            return;
-        }
+    const error = document.getElementById("registerError");
+    error.textContent = "";
 
-        try {
-            const result = await createUserWithEmailAndPassword(
-                auth, email, password
-            );
+    if (!name || !email || !password.trim()) {
+        error.textContent = "Please complete all fields.";
+        return;
+    }
 
-            await setDoc(doc(db, "agents", result.user.uid), {
+    const nameKey = name.toLowerCase().replace(/\s+/g, "-");
+
+    let newUser = null;
+
+    try {
+
+        // Create Firebase email/password account
+        const result = await createUserWithEmailAndPassword(
+            auth, email, password
+        );
+
+        newUser = result.user;
+
+        // Reserve the selected agent name
+        await runTransaction(db, async (transaction) => {
+
+            const nameRef = doc(db, "agentNames", nameKey);
+            const agentRef = doc(db, "agents", newUser.uid);
+
+            const nameSnapshot = await transaction.get(nameRef);
+
+            if (nameSnapshot.exists()) {
+                throw new Error("AGENT_NAME_TAKEN");
+            }
+
+            transaction.set(nameRef, {
+                uid: newUser.uid,
+                name: name
+            });
+
+            transaction.set(agentRef, {
                 name: name,
+                nameKey: nameKey,
                 email: email,
                 createdAt: new Date().toISOString()
             });
 
-            alert("Account created successfully! You may now log in.");
+        });
 
-            document.getElementById("registerName").value = "";
-            document.getElementById("registerEmail").value = "";
-            document.getElementById("registerPassword").value = "";
+        alert("Account created successfully! You may now log in.");
 
-            showPage("loginPage");
+        document.getElementById("registerName").value = "";
+        document.getElementById("registerEmail").value = "";
+        document.getElementById("registerPassword").value = "";
 
-        } catch (err) {
+        showPage("loginPage");
+
+    } catch (err) {
+
+        console.error("Registration error:", err);
+
+        // Remove the newly created account if registration failed
+        if (newUser) {
+            try {
+                await deleteUser(newUser);
+            } catch (deleteError) {
+                console.error("Account cleanup error:", deleteError);
+            }
+        }
+
+        if (err.message === "AGENT_NAME_TAKEN") {
+            error.textContent =
+                "This agent name has already been registered. Please select another name.";
+        } else {
             error.textContent = err.message;
         }
-    };
+    }
+};
+
 
     // LOGIN
     window.firebaseLogin = async function () {
@@ -1102,7 +1142,7 @@ const db = getFirestore(app);
         showPage("loginPage");
     };
 
-    // SAVE AGENT SCORE TO FIRESTORE
+// SAVE DAILY SUBMISSION TO FIRESTORE
 window.firebaseSaveScore = async function (name, score) {
     const user = auth.currentUser;
 
@@ -1110,24 +1150,58 @@ window.firebaseSaveScore = async function (name, score) {
         throw new Error("No authenticated user.");
     }
 
-    await setDoc(doc(db, "scores", user.uid), {
+    const questionId = window.DAILY_QUESTION.id;
+    const submissionId = `${user.uid}_${questionId}`;
+
+    const submissionRef = doc(db, "submissions", submissionId);
+
+    // Check whether the agent already submitted this question
+    const existingSubmission = await getDoc(submissionRef);
+
+    if (existingSubmission.exists()) {
+        throw new Error("You have already submitted this daily refresher.");
+    }
+
+    // Save this daily score separately
+    await setDoc(submissionRef, {
         uid: user.uid,
         name: name,
+        questionId: questionId,
         score: score,
-        updatedAt: serverTimestamp()
+        maxScore: window.DAILY_QUESTION.maxScore,
+        submittedAt: serverTimestamp()
     });
 };
 
-// GET SHARED LEADERBOARD
+// GET LEADERBOARD WITH RUNNING SCORES
 window.firebaseGetScores = async function () {
-    const scoresQuery = query(
-        collection(db, "scores"),
-        orderBy("score", "desc")
+
+    const submissionsQuery = query(
+        collection(db, "submissions")
     );
 
-    const snapshot = await getDocs(scoresQuery);
+    const snapshot = await getDocs(submissionsQuery);
 
-    return snapshot.docs.map(document => document.data());
+    const agentScores = {};
+
+    snapshot.docs.forEach(document => {
+        const submission = document.data();
+        const uid = submission.uid;
+
+        if (!agentScores[uid]) {
+            agentScores[uid] = {
+                uid: uid,
+                name: submission.name,
+                score: 0
+            };
+        }
+
+        agentScores[uid].score += Number(submission.score) || 0;
+    });
+
+    return Object.values(agentScores).sort(
+        (a, b) => b.score - a.score
+    );
 };
     
     console.log("Firebase connected successfully!");
