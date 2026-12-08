@@ -1239,43 +1239,65 @@ window.firebaseRegister = async function () {
 };
 
 
-    // LOGIN
-    window.firebaseLogin = async function () {
-        const email = document.getElementById("loginEmail").value.trim();
-        const password = document.getElementById("loginPassword").value;
+ 
+// LOGIN
+window.firebaseLogin = async function () {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
 
-        const error = document.getElementById("loginError");
-        error.textContent = "";
+    const error = document.getElementById("loginError");
+    error.textContent = "";
 
-        if (!email || !password) {
-            error.textContent = "Please enter your email and password.";
-            return;
+    if (!email || !password) {
+        error.textContent = "Please enter your email and password.";
+        return;
+    }
+
+    try {
+        const result = await signInWithEmailAndPassword(
+            auth, email, password
+        );
+
+        const profile = await getDoc(
+            doc(db, "agents", result.user.uid)
+        );
+
+        const agentName = profile.exists()
+            ? profile.data().name
+            : email;
+
+        setCurrentUser(agentName);
+
+        document.getElementById("welcomeName").textContent =
+            "Welcome, " + agentName + "!";
+
+        showPage("dashboardPage");
+
+    } catch (err) {
+
+        if (err.code === "auth/user-not-found") {
+            error.textContent =
+                "You don't have an account yet. Please create an account first.";
+
+        } else if (err.code === "auth/invalid-credential") {
+            error.textContent =
+                "Incorrect email or password. Please try again.";
+
+        } else if (err.code === "auth/wrong-password") {
+            error.textContent =
+                "Incorrect password. Please try again.";
+
+        } else if (err.code === "auth/invalid-email") {
+            error.textContent =
+                "Please enter a valid email address.";
+
+        } else {
+            error.textContent =
+                "Unable to log in. Please try again later.";
         }
+    }
+};
 
-        try {
-            const result = await signInWithEmailAndPassword(
-                auth, email, password
-            );
-
-            const profile = await getDoc(
-                doc(db, "agents", result.user.uid)
-            );
-
-            const agentName = profile.exists()
-                ? profile.data().name
-                : email;
-
-            setCurrentUser(agentName);
-
-            document.getElementById("welcomeName").textContent =
-                "Welcome, " + agentName + "!";
-
-            showPage("dashboardPage");
-
-          } catch (err) {
-            error.textContent = "Incorrect email or password.";
-        }
-    };
 
     // LOGOUT
     window.firebaseLogout = async function () {
