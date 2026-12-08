@@ -742,168 +742,122 @@ function logout() {
 
 
 
+
 const correctAnswers = [
 
     // 1. Email forwarding
-    [
-        "check email forwarding",
-        "email forwarding",
-        "mail forwarding",
-        "forwarding settings",
-        "forwarding rules",
-        "forwarding configuration",
-        "verify forwarding",
-        "forwarding address",
-        "automatic forwarding",
-        "not leave a copy",
-        "not leaving a copy",
-        "leave a copy on server",
-        "forwarding"
-    ],
+    {
+        name: "Email forwarding",
+        patterns: [
+            /\b(check|verify|review|inspect|confirm)\b.{0,50}\b(email|mail|message)?\s*forward(ing)?\b/i,
+            /\b(email|mail|message)\s+forward(ing)?\b/i,
+            /\bautomatic(ally)?\s+forward(ing)?\b/i,
+            /\bredirect(ion|ing)?\s+(incoming\s+)?(emails|messages|mail)\b/i
+        ]
+    },
 
     // 2. Email filters and inbox rules
-    [
-        "check filter rules",
-        "filter rules",
-        "email filters",
-        "mail filters",
-        "inbox rules",
-        "message rules",
-        "filter settings",
-        "email rules",
-        "automatically deleting emails",
-        "automatically delete incoming emails",
-        "filters deleting emails",
-        "filter"
-    ],
+    {
+        name: "Email filters and inbox rules",
+        patterns: [
+            /\b(check|review|inspect|refresh|update|verify|disable|remove)\b.{0,50}\b(filter|filters|rules|inbox rules)\b/i,
+            /\b(email|mail|message)\s+filters?\b/i,
+            /\binbox rules\b/i,
+            /\bfilters?\s+(deleting|moving|redirecting)\s+(incoming\s+)?emails?\b/i
+        ]
+    },
 
     // 3. Mailbox permissions
-    [
-        "check permissions",
-        "permissions",
-        "email permissions",
-        "mailbox permissions",
-        "mailbox access rights",
-        "account permissions",
-        "delegated access"
-    ],
+    {
+        name: "Mailbox permissions",
+        patterns: [
+            /\b(check|verify|review|inspect)\b.{0,50}\b(permission|permissions|access rights|access privileges)\b/i,
+            /\b(mailbox|email|account)\s+permissions?\b/i,
+            /\bdelegated access\b/i,
+            /\bCMC\b.{0,30}\b(permission|permissions|access)\b/i
+        ]
+    },
 
     // 4. Domain WHOIS lock status
-    [
-        "check domain whois lock status",
-        "domain whois lock status",
-        "whois lock status",
-        "domain lock status",
-        "domain lock",
-        "whois lock",
-        "whois"
-    ],
+    {
+        name: "Domain WHOIS lock status",
+        patterns: [
+            /\b(check|verify|review|inspect)\b.{0,50}\b(WHOIS|domain|registrar)\b.{0,35}\b(lock|locked|status|transfer)\b/i,
+            /\b(domain|WHOIS|registrar)\s+(lock|locked|transfer lock)\b/i,
+            /\bclientTransferProhibited\b/i
+        ]
+    },
 
-    // 5. Test email delivery and check sender errors
-    [
-        "test email delivery",
-        "send a test email",
-        "send test email",
-        "test email",
-        "test delivery",
-        "delivery test",
-        "confirm if sender is getting an error",
-        "ask sender if they are getting an error",
-        "verify if sender is getting an error",
-        "sender receives an error",
-        "error when sending",
-        "sending error",
-        "sender error",
-        "ask sender for bounceback",
-        "sender bounceback",
-        "bounceback message",
-        "bounce back",
-        "non delivery report",
-        "delivery failure"
-    ],
+    // 5. Test email delivery and sender errors
+    {
+        name: "Test email delivery and sender errors",
+        patterns: [
+            /\b(send|perform|conduct|run)\b.{0,35}\b(test|testing)\b.{0,25}\b(email|message|delivery)\b/i,
+            /\b(test|testing)\b.{0,25}\b(email|message|delivery)\b/i,
+            /\b(bounceback|bounce back|non[- ]delivery report|NDR|delivery failure|failed delivery)\b/i,
+            /\b(sender|customer)\b.{0,35}\b(error|rejection|bounceback|bounce back)\b/i,
+            /\b(error|rejection)\b.{0,35}\b(sender|sending|delivery)\b/i
+        ]
+    },
 
     // 6. POP3 email client settings
-    [
-        "check pop email server settings setup",
-        "pop email server settings",
-        "pop server settings",
-        "pop settings",
-        "email server settings",
-        "pop configuration",
-        "pop setup",
-        "pop3",
-        "pop",
-        "leave a copy on the server",
-        "leave copy on server",
-        "leave messages on server",
-        "messages removed from server"
-    ],
+    {
+        name: "POP3 email client settings",
+        patterns: [
+            /\bPOP3?\b.{0,40}\b(settings|server|configuration|setup)\b/i,
+            /\b(settings|server|configuration|setup)\b.{0,40}\bPOP3?\b/i,
+            /\bleave (a )?copy (of messages )?on (the )?server\b/i,
+            /\bkeep (a )?copy (of messages )?on (the )?server\b/i,
+            /\bmessages? (being )?(removed|deleted) from (the )?server\b/i
+        ]
+    },
 
     // 7. Mailbox storage and quota
-    [
-        "check storage",
-        "mailbox storage",
-        "email storage",
-        "mailbox quota",
-        "email quota",
-        "webmail quota",
-        "check quota",
-        "mailbox full",
-        "full mailbox",
-        "storage limit",
-        "storage space",
-        "quota exceeded",
-        "storage"
-    ],
+    {
+        name: "Mailbox storage and quota",
+        patterns: [
+            /\b(check|verify|review|inspect)\b.{0,45}\b(storage|quota|capacity|space|usage)\b/i,
+            /\b(mailbox|email|webmail)\s+(storage|quota|capacity|space|usage)\b/i,
+            /\b(mailbox|email account)\b.{0,25}\b(full|out of space|over quota)\b/i,
+            /\b(storage|quota)\b.{0,25}\b(limit|exceeded|full)\b/i
+        ]
+    },
 
     // 8. Verify mailbox product status
-    [
-        "verify mailbox status",
-        "check mailbox status",
-        "mailbox product status",
-        "mailbox is active",
-        "mailbox active",
-        "mailbox is expired",
-        "mailbox expired",
-        "product is active",
-        "product is expired",
-        "inactive mailbox",
-        "inactive product",
-        "billing issue",
-        "mailbox subscription status",
-        "check csr tools"
-    ],
+    {
+        name: "Mailbox product status",
+        patterns: [
+            /\b(check|verify|review|confirm)\b.{0,50}\b(mailbox|email|domain)\b.{0,35}\b(status|active|expired|suspended|inactive)\b/i,
+            /\b(mailbox|email)\s+(service|product|subscription)\b.{0,30}\b(active|expired|inactive|suspended)\b/i,
+            /\b(active|expired|inactive|suspended)\b.{0,30}\b(mailbox|email service|subscription)\b/i,
+            /\b(billing|renewal)\s+(issue|problem|status)\b/i
+            /\b(check|verify|confirm|review)\b.{0,60}\b(services?|products?)\b.{0,30}\b(active|expired|inactive|suspended)\b/i,
+        ]
+    },
 
-    // 9. Check Conversation View
-    [
-        "check conversation view",
-        "conversation view",
-        "conversation mode",
-        "disable conversation view",
-        "turn off conversation view",
-        "uncheck conversation view",
-        "conversation view is checked",
-        "inbox conversation settings"
-    ],
+    // 9. Conversation View
+    {
+        name: "Conversation View",
+        patterns: [
+            /\b(check|review|disable|turn off|uncheck|change|adjust)\b.{0,40}\bconversation view\b/i,
+            /\bconversation view\b/i,
+            /\b(threaded view|email threading|message threading|conversation mode)\b/i,
+            /\b(messages|emails)\s+(are )?grouped together\b/i
+        ]
+    },
 
     // 10. Verify correct mailbox access
-    [
-        "verify correct mailbox access",
-        "check correct mailbox",
-        "correct mailbox",
-        "accessing the correct mailbox",
-        "wrong mailbox",
-        "incorrect mailbox",
-        "correct email address",
-        "verify email address",
-        "check email address",
-        "using the correct email address",
-        "mailbox being accessed",
-        "customer accessing the wrong mailbox"
-    ]
+    {
+        name: "Correct mailbox access",
+        patterns: [
+            /\b(verify|check|confirm)\b.{0,45}\b(correct|right|intended)\b.{0,25}\b(mailbox|email address|email account)\b/i,
+            /\b(correct|right|wrong|incorrect)\s+(mailbox|email address|email account)\b/i,
+            /\b(mailbox|email account)\s+(being accessed|currently accessed)\b/i,
+            /\b(customer|user)\b.{0,30}\b(accessing|using)\b.{0,25}\b(wrong|incorrect|different)\b.{0,20}\b(mailbox|account)\b/i
+        ]
+    }
 
 ];
-
 
 
 function startQuiz() {
@@ -927,28 +881,36 @@ function normalize(text) {
         .trim();
 }
 
+
 function calculateScore(input) {
-    const answers = input
-        .split(/[\n,;]+/)
-        .map(answer => normalize(answer))
-        .filter(answer => answer.length > 0);
+
+    const answer = input
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/[–—]/g, "-")
+        .replace(/\s+/g, " ")
+        .trim();
 
     let score = 0;
 
-    correctAnswers.forEach(answerGroup => {
-        const matched = answers.some(answer =>
-            answerGroup.some(correct =>
-                answer.includes(normalize(correct))
-            )
+    const matchedCategories = [];
+
+    correctAnswers.forEach(category => {
+
+        const matched = category.patterns.some(pattern =>
+            pattern.test(answer)
         );
 
         if (matched) {
             score++;
+            matchedCategories.push(category.name);
         }
+
     });
 
     return Math.min(score, DAILY_QUESTION.maxScore);
 }
+
 
 async function submitQuiz() {
 
