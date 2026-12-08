@@ -742,28 +742,28 @@ function logout() {
 
 
 
-
 const correctAnswers = [
 
     // 1. Email forwarding
     [
+        "check email forwarding",
         "email forwarding",
         "mail forwarding",
         "forwarding settings",
         "forwarding rules",
         "forwarding configuration",
+        "verify forwarding",
         "forwarding address",
         "automatic forwarding",
-        "email redirection",
-        "mail redirection",
-        "redirect incoming emails",
-        "redirect emails",
-        "forwarding",
-        "redirect"
+        "not leave a copy",
+        "not leaving a copy",
+        "leave a copy on server",
+        "forwarding"
     ],
 
     // 2. Email filters and inbox rules
     [
+        "check filter rules",
         "filter rules",
         "email filters",
         "mail filters",
@@ -771,159 +771,122 @@ const correctAnswers = [
         "message rules",
         "filter settings",
         "email rules",
-        "mail rules",
-        "message filters",
-        "filter configuration",
         "automatically deleting emails",
+        "automatically delete incoming emails",
         "filters deleting emails",
-        "filter",
-        "rules"
+        "filter"
     ],
 
-    // 3. Mailbox permissions and access
+    // 3. Mailbox permissions
     [
-        "mailbox permissions",
-        "email permissions",
-        "account permissions",
-        "access permissions",
-        "mailbox access rights",
-        "user access rights",
-        "delegated access",
-        "shared mailbox access",
-        "access privileges",
-        "permission settings",
+        "check permissions",
         "permissions",
-        "access rights"
+        "email permissions",
+        "mailbox permissions",
+        "mailbox access rights",
+        "account permissions",
+        "delegated access"
     ],
 
     // 4. Domain WHOIS lock status
     [
+        "check domain whois lock status",
         "domain whois lock status",
         "whois lock status",
         "domain lock status",
-        "domain transfer lock",
-        "registrar lock",
-        "client transfer prohibited",
-        "transfer lock",
-        "whois protection status",
         "domain lock",
         "whois lock",
         "whois"
     ],
 
-    // 5. Sender errors, bouncebacks and delivery testing
+    // 5. Test email delivery and check sender errors
     [
-        "sender bounceback",
-        "sender's bounceback",
-        "bounceback message",
-        "bounce back message",
-        "bounceback",
-        "bounce back",
-        "non delivery report",
-        "non-delivery report",
-        "ndr",
-        "delivery failure",
-        "failed delivery",
-        "email rejection",
-        "rejected email",
-        "sending error",
-        "sender error",
-        "error when sending",
-        "sender receives an error",
-        "ask sender for error message",
-        "ask sender for bounceback",
         "test email delivery",
         "send a test email",
         "send test email",
         "test email",
-        "delivery test"
+        "test delivery",
+        "delivery test",
+        "confirm if sender is getting an error",
+        "ask sender if they are getting an error",
+        "verify if sender is getting an error",
+        "sender receives an error",
+        "error when sending",
+        "sending error",
+        "sender error",
+        "ask sender for bounceback",
+        "sender bounceback",
+        "bounceback message",
+        "bounce back",
+        "non delivery report",
+        "delivery failure"
     ],
 
-    // 6. POP3 and email client settings
+    // 6. POP3 email client settings
     [
+        "check pop email server settings setup",
         "pop email server settings",
         "pop server settings",
-        "pop3 settings",
         "pop settings",
+        "email server settings",
         "pop configuration",
         "pop setup",
-        "email client settings",
-        "email client configuration",
-        "mail client settings",
-        "incoming mail settings",
+        "pop3",
+        "pop",
         "leave a copy on the server",
         "leave copy on server",
         "leave messages on server",
-        "keep a copy on server",
-        "keep messages on server",
-        "messages removed from server",
-        "pop3",
-        "pop"
+        "messages removed from server"
     ],
 
     // 7. Mailbox storage and quota
     [
+        "check storage",
         "mailbox storage",
         "email storage",
-        "webmail storage",
         "mailbox quota",
         "email quota",
         "webmail quota",
-        "storage limit",
-        "mailbox capacity",
-        "email capacity",
-        "mailbox space",
-        "storage space",
-        "disk space",
-        "quota exceeded",
-        "quota limit",
+        "check quota",
         "mailbox full",
         "full mailbox",
-        "out of storage",
-        "storage",
-        "quota"
+        "storage limit",
+        "storage space",
+        "quota exceeded",
+        "storage"
     ],
 
-    // 8. Mailbox product status
+    // 8. Verify mailbox product status
     [
         "verify mailbox status",
         "check mailbox status",
         "mailbox product status",
-        "mailbox subscription status",
         "mailbox is active",
         "mailbox active",
-        "product is active",
-        "active subscription",
         "mailbox is expired",
         "mailbox expired",
-        "product expired",
-        "expired subscription",
+        "product is active",
+        "product is expired",
         "inactive mailbox",
         "inactive product",
-        "deactivated mailbox",
         "billing issue",
-        "billing problem",
+        "mailbox subscription status",
         "check csr tools"
     ],
 
-    // 9. Conversation View
+    // 9. Check Conversation View
     [
-        "conversation view",
         "check conversation view",
+        "conversation view",
         "conversation mode",
-        "thread view",
-        "email threading",
-        "message threading",
-        "grouped conversations",
-        "grouped messages",
-        "emails grouped together",
         "disable conversation view",
         "turn off conversation view",
         "uncheck conversation view",
-        "conversation settings"
+        "conversation view is checked",
+        "inbox conversation settings"
     ],
 
-    // 10. Correct mailbox and email address
+    // 10. Verify correct mailbox access
     [
         "verify correct mailbox access",
         "check correct mailbox",
@@ -931,18 +894,16 @@ const correctAnswers = [
         "accessing the correct mailbox",
         "wrong mailbox",
         "incorrect mailbox",
-        "wrong email address",
-        "incorrect email address",
+        "correct email address",
         "verify email address",
         "check email address",
-        "confirm email address",
-        "correct email account",
-        "wrong email account",
+        "using the correct email address",
         "mailbox being accessed",
         "customer accessing the wrong mailbox"
     ]
 
 ];
+
 
 
 function startQuiz() {
@@ -1011,7 +972,7 @@ async function submitQuiz() {
     errorBox.textContent = "";
 
     try {
-        await window.firebaseSaveScore(currentUser, score);
+        await window.firebaseSaveScore(currentUser, score, input);
 
         document.getElementById("finalScore").textContent =
             score + " / " + maxScore;
@@ -1324,8 +1285,9 @@ window.firebaseRegister = async function () {
         showPage("loginPage");
     };
 
+
 // SAVE DAILY SUBMISSION TO FIRESTORE
-window.firebaseSaveScore = async function (name, score) {
+window.firebaseSaveScore = async function (name, score, answer) {
     const user = auth.currentUser;
 
     if (!user) {
@@ -1344,16 +1306,18 @@ window.firebaseSaveScore = async function (name, score) {
         throw new Error("You have already submitted this daily refresher.");
     }
 
-    // Save this daily score separately
+    // Save the score and original answer
     await setDoc(submissionRef, {
         uid: user.uid,
         name: name,
+        answer: answer,
         questionId: questionId,
         score: score,
         maxScore: window.DAILY_QUESTION.maxScore,
         submittedAt: serverTimestamp()
     });
 };
+
 
 // GET LEADERBOARD WITH RUNNING SCORES
 window.firebaseGetScores = async function () {
