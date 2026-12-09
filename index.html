@@ -4,1344 +4,466 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Process Related Refresher</title>
-
-
 <style>
-  :root {
-      --teal: #094A42;
-      --teal-light: #12685D;
-      --white: #FFFFFF;
-      --porcelain: #F5F7F5;
-      --text: #173B36;
-      --muted: #6F8580;
-      --glass: rgba(255, 255, 255, 0.12);
-      --glass-border: rgba(255, 255, 255, 0.22);
-  }
-  
-  * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-      font-size: 15px;
-      font-weight: normal;
-  }
-  
-  body {
-      min-height: 100vh;
-      color: var(--text);
-      background:
-          radial-gradient(circle at 15% 15%, #27776B 0, transparent 35%),
-          radial-gradient(circle at 85% 80%, #153E38 0, transparent 35%),
-          linear-gradient(135deg, #073C36, #0B554B, #082F2B);
-      background-attachment: fixed;
-  }
-  
-  button, input, textarea {
-      font: inherit;
-  }
-  
-  button {
-      cursor: pointer;
-      border: none;
-      transition: 0.25s ease;
-  }
-  
-  button:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-  }
-  
-  .hidden {
-      display: none !important;
-  }
-  
-  /* HEADER */
-  
-  header {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--glass-border);
-      color: white;
-      padding: 20px 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-  }
-  
-  .logo {
-      font-size: 20px;
-      font-weight: bold;
-      letter-spacing: 1px;
-  }
-  
-  .logo span {
-      color: #C8DDD7;
-  }
-  
-  .header-label {
-      font-size: 12px;
-      letter-spacing: 2px;
-      color: #D6E5E1;
-  }
-  
-  /* MAIN */
-  
-  .container {
-      width: 90%;
-      max-width: 850px;
-      margin: 45px auto;
-  }
-  
-  .card {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-radius: 22px;
-      padding: 35px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.20);
-      margin-bottom: 20px;
-      animation: cardEnter 0.4s ease;
-  }
-  
-  @keyframes cardEnter {
-      from {
-          opacity: 0;
-          transform: translateY(12px);
-      }
-      to {
-          opacity: 1;
-          transform: translateY(0);
-      }
-  }
-  
-  h1 {
-      font-size: 29px;
-      margin-bottom: 12px;
-      color: var(--teal);
-      font-weight: normal;
-  }
-  
-  h2 {
-      font-size: 20px;
-      color: var(--teal);
-      margin-bottom: 15px;
-  }
-  
-  p {
-      line-height: 1.7;
-      color: #647771;
-      margin-bottom: 15px;
-  }
-  
-  .eyebrow {
-      color: var(--teal-light);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-  }
-  
-  /* INPUTS */
-  
-  .input-group {
-      margin: 20px 0;
-  }
-  
-  label {
-      display: block;
-      margin-bottom: 9px;
-      font-size: 14px;
-      color: var(--text);
-  }
-  
-  input, textarea {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #D8E2DE;
-      border-radius: 12px;
-      outline: none;
-      background: rgba(247, 250, 248, 0.9);
-      color: var(--text);
-      transition: 0.25s ease;
-  }
-  
-  input:focus, textarea:focus {
-      border-color: var(--teal-light);
-      box-shadow: 0 0 0 4px rgba(18, 104, 93, 0.10);
-      background: white;
-  }
-  
-  textarea {
-      resize: vertical;
-      min-height: 155px;
-      line-height: 1.7;
-  }
-  
-  /* BUTTONS */
-  
-  .btn {
-      padding: 15px 22px;
-      border-radius: 12px;
-      font-size: 14px;
-      width: 100%;
-      margin-top: 12px;
-      letter-spacing: 0.5px;
-  }
-  
-  .primary {
-      background: linear-gradient(135deg, #094A42, #147466);
-      color: white;
-      box-shadow: 0 7px 18px rgba(9, 74, 66, 0.20);
-  }
-  
-  .secondary {
-      background: var(--teal);
-      color: white;
-  }
-  
-  .outline {
-      border: 1px solid #A9C5BC;
-      color: var(--teal);
-      background: rgba(255, 255, 255, 0.7);
-  }
-  
-  .text-button {
-      background: none;
-      color: var(--teal);
-      font-weight: bold;
-      margin-top: 18px;
-  }
-  
-  .center {
-      text-align: center;
-  }
-  
-  .error {
-      color: #C0392B;
-      font-size: 13px;
-      margin-top: 10px;
-  }
-  
-  .score-label {
-      background: #E6F0EC;
-      padding: 10px 16px;
-      display: inline-block;
-      border-radius: 30px;
-      color: var(--teal);
-      font-size: 13px;
-      margin-bottom: 20px;
-  }
-  
-  /* DASHBOARD */
-  
-  .welcome-box {
-      background: linear-gradient(135deg, #0A5148, #16786A);
-      color: white;
-      padding: 30px;
-      border-radius: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-  }
-  
-  .welcome-box h1 {
-      color: white;
-  }
-  
-  .welcome-box p {
-      color: #DCEBE6;
-  }
-  
-  .info-box {
-      background: #EDF4F1;
-      border-left: 4px solid var(--teal-light);
-      padding: 18px;
-      border-radius: 10px;
-      margin: 20px 0;
-  }
-  
-  /* QUESTION */
-  
-  .question-number {
-      color: var(--teal-light);
-      font-size: 13px;
-      margin-bottom: 12px;
-  }
-  
-  .question-text {
-      font-size: 15px;
-      line-height: 1.8;
-      color: var(--text);
-      margin: 20px 0;
-  }
-  
-  .question-text strong {
-      font-weight: bold;
-  }
-  
-  .instruction {
-      font-size: 13px;
-      background: #EDF4F1;
-      padding: 16px;
-      border-radius: 12px;
-      line-height: 1.7;
-  }
-  
-  /* LEADERBOARD */
-  
-  table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-  }
-  
-  th, td {
-      padding: 15px 10px;
-      text-align: left;
-      border-bottom: 1px solid #E5ECE8;
-  }
-  
-  th {
-      background: var(--teal);
-      color: white;
-      font-size: 13px;
-  }
-  
-  td {
-      font-size: 14px;
-  }
-  
-  .rank {
-      color: var(--teal);
-      font-weight: bold;
-  }
-  
-  .medal {
-      font-size: 19px;
-  }
-  
-  /* CELEBRATION */
-  
-  .celebration {
-      position: relative;
-      overflow: hidden;
-  }
-  
-  .celebration h1 {
-      font-size: 34px;
-  }
-  
-  .big-score {
-      font-size: 55px;
-      font-weight: bold;
-      color: var(--teal);
-      margin: 20px 0;
-  }
-  
-  .confetti {
-      position: fixed;
-      width: 9px;
-      height: 13px;
-      top: 50%;
-      left: 50%;
-      z-index: 1000;
-      pointer-events: none;
-      animation: explode 1.8s ease-out forwards;
-  }
-  
-  @keyframes explode {
-      0% {
-          transform: translate(0,0) rotate(0deg) scale(1);
-          opacity: 1;
-      }
-      100% {
-          transform: translate(var(--x),var(--y)) rotate(720deg) scale(0);
-          opacity: 0;
-      }
-  }
-  
-  footer {
-      text-align: center;
-      padding: 25px;
-      font-size: 12px;
-      color: #D2E1DC;
-  }
-  
-  @media(max-width:600px) {
-      header {
-          padding: 17px 5%;
-          gap: 10px;
-      }
-  
-      .logo {
-          font-size: 16px;
-      }
-  
-      .header-label {
-          font-size: 9px;
-          letter-spacing: 1px;
-      }
-  
-      .container {
-          margin: 25px auto;
-          width: 92%;
-      }
-  
-      .card {
-          padding: 23px;
-          border-radius: 18px;
-      }
-  
-      h1 {
-          font-size: 24px;
-      }
-  
-      h2 {
-          font-size: 18px;
-      }
-  
-      th, td {
-          padding: 12px 6px;
-          font-size: 12px;
-      }
-  }
-  </style>
-  
+:root{--white:#FFFFFF;--porcelain:#F5F7F5;--sage:#EDF3EF;--grey-green:#D9E3DD;--evergreen:#0B4A3F;--evergreen-2:#12685D;--text:#173B36;--muted:#5F7771;--ok:#1E7A4C;--bad:#B3392B}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;font-size:15px}
+body{min-height:100vh;color:var(--text);background:var(--porcelain)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:none;transition:.2s ease}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
+header{background:var(--white);border-bottom:1px solid var(--grey-green);padding:18px 7%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:20px;font-weight:bold;letter-spacing:1px;color:var(--evergreen)}
+.logo span{color:var(--muted)}
+.header-label{font-size:12px;letter-spacing:2px;color:var(--muted)}
+.container{width:90%;max-width:850px;margin:40px auto}
+.card{background:var(--white);border:1px solid var(--grey-green);border-radius:20px;padding:32px;box-shadow:0 10px 30px rgba(11,74,63,.07);margin-bottom:20px;animation:enter .35s ease}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:28px;margin-bottom:12px;color:var(--evergreen);font-weight:normal}
+h2{font-size:20px;color:var(--evergreen);margin-bottom:15px;font-weight:normal}
+p{line-height:1.7;color:var(--muted);margin-bottom:15px}
+.eyebrow{color:var(--evergreen-2);font-size:12px;font-weight:bold;letter-spacing:2px;margin-bottom:12px}
+.input-group{margin:18px 0}
+label{display:block;margin-bottom:8px;font-size:14px}
+input,textarea,select{width:100%;padding:14px;border:1px solid var(--grey-green);border-radius:12px;outline:none;background:var(--porcelain);color:var(--text)}
+input:focus,textarea:focus,select:focus{border-color:var(--evergreen-2);box-shadow:0 0 0 4px rgba(18,104,93,.10);background:var(--white)}
+textarea{resize:vertical;min-height:110px;line-height:1.7}
+textarea:disabled{background:var(--sage);color:var(--muted)}
+.btn{padding:15px 22px;border-radius:12px;font-size:14px;width:100%;margin-top:12px;letter-spacing:.5px}
+.primary{background:var(--evergreen);color:#fff}
+.outline{border:1px solid var(--grey-green);color:var(--evergreen);background:var(--white)}
+.text-button{background:none;color:var(--evergreen);font-weight:bold;margin-top:18px}
+.center{text-align:center}
+.error{color:var(--bad);font-size:13px;margin-top:10px}
+.welcome-box{background:var(--sage);border:1px solid var(--grey-green);border-radius:20px;padding:28px;margin-bottom:20px}
+.info-box{background:var(--sage);border-left:4px solid var(--evergreen);padding:18px;border-radius:10px;margin:0 0 10px}
+.progress{height:6px;background:var(--grey-green);border-radius:6px;overflow:hidden;margin:6px 0 22px}
+.progress div{height:100%;background:var(--evergreen);transition:width .3s}
+.question-text{line-height:1.8;color:var(--text);margin:14px 0;white-space:pre-line}
+.feedback{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.6}
+.feedback.ok{background:#E5F3EB;color:var(--ok);border:1px solid #BFE0CD}
+.feedback.bad{background:#FBEAE7;color:var(--bad);border:1px solid #EFC5BE}
+.feedback *{font-size:inherit;color:inherit}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{padding:14px 10px;text-align:left;border-bottom:1px solid var(--grey-green)}
+th{background:var(--evergreen);color:#fff;font-size:13px}
+.big-score{font-size:55px;font-weight:bold;color:var(--evergreen);margin:18px 0}
+.confetti{position:fixed;width:9px;height:13px;top:50%;left:50%;z-index:1000;pointer-events:none;animation:explode 1.8s ease-out forwards}
+@keyframes explode{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(720deg) scale(0);opacity:0}}
+footer{text-align:center;padding:25px;font-size:12px;color:var(--muted)}
+@media(max-width:600px){header{padding:16px 5%}.logo{font-size:16px}.header-label{font-size:9px}.card{padding:22px}h1{font-size:24px}th,td{padding:12px 6px;font-size:12px}}
+</style>
 </head>
-
 <body>
-
 <header>
-    <div class="logo">PROCESS <span>REFRESHER</span></div>
-    <div class="header-label">LEARN • REFRESH • IMPROVE</div>
+  <div class="logo">PROCESS <span>REFRESHER</span></div>
+  <div class="header-label">LEARN • REFRESH • IMPROVE</div>
 </header>
 
 <main class="container">
 
-<!-- LOGIN PAGE -->
-
 <section id="loginPage" class="card">
-    <h1>Process Related Refresher</h1>
-
-    <div class="input-group">
-        <label>Email Address</label>
-        <input id="loginEmail" type="email"
-        placeholder="Enter your email address">
-    </div>
-
-    <div class="input-group">
-        <label>Password</label>
-        <input id="loginPassword" type="password"
-        placeholder="Enter your password">
-
-        <p id="loginError" class="error"></p>
-    </div>
-
-    <button class="btn primary" onclick="firebaseLogin()">
-    LOGIN
-</button>
-
-    <div class="center">
-        <button class="text-button"
-        onclick="showPage('registerPage')">
-            CREATE AN ACCOUNT
-        </button>
-    </div>
+  <h1>Process Related Refresher</h1>
+  <div class="input-group"><label>Email Address</label><input id="loginEmail" type="email" placeholder="Enter your email address"></div>
+  <div class="input-group"><label>Password</label><input id="loginPassword" type="password" placeholder="Enter your password"><p id="loginError" class="error"></p></div>
+  <button class="btn primary" onclick="firebaseLogin()">LOGIN</button>
+  <div class="center"><button class="text-button" onclick="showPage('registerPage')">CREATE AN ACCOUNT</button></div>
 </section>
-
-<!-- REGISTER PAGE -->
 
 <section id="registerPage" class="card hidden">
-    <div class="eyebrow">NEW PARTICIPANT</div>
-    <h1>Create Your Account</h1>
-    <div class="input-group">
-        <label>Full Name</label>
-        
-<select id="registerName" required>
-    <option value="">Select your name</option>
-    <option value="Chino Albarracin">Chino Albarracin</option>
-    <option value="Blessy Anne Opamin">Blessy Anne Opamin</option>
-    <option value="Kint Mabayo">Kint Mabayo</option>
-    <option value="Dean John Mawili">Dean John Mawili</option>
-    <option value="Gestoni Cobar">Gestoni Cobar</option>
-    <option value="Archellie Recinto">Archellie Recinto</option>
-    <option value="Carla Lanada">Carla Lanada</option>
-    <option value="Dinece Ambra Estella">Dinece Ambra Estella</option>
-    <option value="Julie Luz Baloy">Julie Luz Baloy</option>
-    <option value="Mark Montano">Mark Montano</option>
-    <option value="Justine Bustillon">Justine Bustillon</option>
-    <option value="Christian Tumulak">Christian Tumulak</option>
-</select>
-
-    </div>
-
-    <div class="input-group">
-    <label>Email Address</label>
-    <input id="registerEmail" type="email"
-    placeholder="Enter your email address">
-    </div>
-
-    <div class="input-group">
-        <label>Create Password</label>
-        <input id="registerPassword" type="password"
-        placeholder="Create your password">
-    </div>
-
-    <button class="btn primary" onclick="firebaseRegister()">
-    CREATE ACCOUNT
-</button>
-
-    <div id="registerError" class="error"></div>
-
-    <div class="center">
-        <button class="text-button"
-        onclick="showPage('loginPage')">
-            BACK TO LOGIN
-        </button>
-    </div>
+  <div class="eyebrow">NEW PARTICIPANT</div>
+  <h1>Create Your Account</h1>
+  <div class="input-group">
+    <label>Full Name</label>
+    <select id="registerName" required>
+      <option value="">Select your name</option>
+      <option value="Chino Albarracin">Chino Albarracin</option>
+      <option value="Blessy Anne Opamin">Blessy Anne Opamin</option>
+      <option value="Kint Mabayo">Kint Mabayo</option>
+      <option value="Dean John Mawili">Dean John Mawili</option>
+      <option value="Gestoni Cobar">Gestoni Cobar</option>
+      <option value="Archellie Recinto">Archellie Recinto</option>
+      <option value="Carla Lanada">Carla Lanada</option>
+      <option value="Dinece Ambra Estella">Dinece Ambra Estella</option>
+      <option value="Julie Luz Baloy">Julie Luz Baloy</option>
+      <option value="Mark Montano">Mark Montano</option>
+      <option value="Christian Tumulak">Christian Tumulak</option>
+    </select>
+  </div>
+  <div class="input-group"><label>Email Address</label><input id="registerEmail" type="email" placeholder="Enter your email address"></div>
+  <div class="input-group"><label>Create Password</label><input id="registerPassword" type="password" placeholder="Create your password"></div>
+  <button class="btn primary" onclick="firebaseRegister()">CREATE ACCOUNT</button>
+  <div id="registerError" class="error"></div>
+  <div class="center"><button class="text-button" onclick="showPage('loginPage')">BACK TO LOGIN</button></div>
 </section>
-
-<!-- DASHBOARD -->
 
 <section id="dashboardPage" class="hidden">
-
-    <div class="welcome-box">
-        <div class="eyebrow" style="color:#E4E3DE">
-            YOUR DAILY KNOWLEDGE CHECK
-        </div>
-        <h1 id="welcomeName">Welcome!</h1>
-        <p>Ready to refresh your knowledge today?</p>
+  <div class="welcome-box">
+    <div class="eyebrow">YOUR DAILY KNOWLEDGE CHECK</div>
+    <h1 id="welcomeName">Welcome!</h1>
+    <p style="margin:0">Ready to refresh your knowledge today?</p>
+  </div>
+  <div class="card">
+    <div class="info-box">
+      <strong>5-CARD REFRESHER</strong>
+      <p style="margin:8px 0 0">Five questions, one card at a time. Your first answer is final. Each correct answer earns 1 point.</p>
     </div>
-
-    <div class="card">
-        <div class="info-box">
-            <strong>DAILY TRICKY QUESTION</strong>
-            <p style="margin:8px 0 0">
-                One question. Multiple possible answers.
-                Every correct answer earns one point.
-            </p>
-        </div>
-
-        <button class="btn primary" onclick="startQuiz()">
-            START REFRESHER
-        </button>
-
-        <button class="btn outline" onclick="showRanking()">
-            SEE RANKING
-        </button>
-
-       <button class="btn outline" onclick="firebaseLogout()">
-    LOG OUT
-</button>
-    </div>
+    <div id="dashError" class="error"></div>
+    <button class="btn primary" id="startBtn" onclick="startQuiz()">START REFRESHER</button>
+    <button class="btn outline" onclick="showRanking()">SEE RANKING</button>
+    <button class="btn outline" onclick="firebaseLogout()">LOG OUT</button>
+  </div>
 </section>
-
-<!-- QUESTION PAGE -->
 
 <section id="questionPage" class="card hidden">
-
-    <div class="eyebrow">DAILY REFRESHER</div>
-
-    <h2 id="dailyQuestionTitle"></h2>
-
-    <div class="question-text" id="dailyQuestionText"></div>
-
-    <div class="input-group">
-        <textarea
-            id="userAnswers"
-            placeholder="Type your answers here..."
-        ></textarea>
-    </div>
-
-    <button class="btn primary" onclick="submitQuiz()">
-        SUBMIT ANSWERS
-    </button>
-
-    <div id="questionError" class="error"></div>
-
+  <div class="eyebrow" id="cardEyebrow">CARD 1 OF 5</div>
+  <div class="progress"><div id="progressBar" style="width:0"></div></div>
+  <div class="question-text" id="cardQuestion"></div>
+  <div class="input-group"><textarea id="userAnswer" placeholder="Type your answer here..."></textarea></div>
+  <div id="cardFeedback" class="feedback hidden"></div>
+  <button class="btn primary" id="submitBtn" onclick="submitCard()">SUBMIT ANSWER</button>
+  <button class="btn primary hidden" id="nextBtn" onclick="nextCard()">NEXT CARD</button>
+  <div id="questionError" class="error"></div>
 </section>
 
-<!-- CELEBRATION PAGE -->
-
-<section id="resultPage" class="card center celebration hidden">
-
-    <div class="eyebrow">REFRESHER COMPLETED</div>
-
-    <h1>Hoorayy!</h1>
-    <h2>Thanks for participating!</h2>
-
-    <p>You have successfully completed today's refresher.</p>
-
-    <div class="big-score" id="finalScore">0 / 7</div>
-
-    <p id="scoreMessage">Keep learning and improving!</p>
-
-    <button class="btn primary" onclick="showRanking()">
-        SEE RANKING
-    </button>
-
-    <button class="btn outline" onclick="showPage('dashboardPage')">
-        BACK TO HOME
-    </button>
-
+<section id="resultPage" class="card center hidden">
+  <div class="eyebrow">REFRESHER COMPLETED</div>
+  <h1>Hoorayy!</h1>
+  <h2>Thanks for participating!</h2>
+  <div class="big-score" id="finalScore">0 / 5</div>
+  <p id="scoreMessage"></p>
+  <button class="btn primary" onclick="showRanking()">SEE RANKING</button>
+  <button class="btn outline" onclick="showPage('dashboardPage')">BACK TO HOME</button>
 </section>
-
-<!-- LEADERBOARD -->
 
 <section id="rankingPage" class="card hidden">
-
-    <div class="eyebrow">PARTICIPANT PERFORMANCE</div>
-    <h1>Leaderboard</h1>
-
-    <table>
-        <thead>
-            <tr>
-                <th>AGENT NAME</th>
-                <th>RUNNING SCORE</th>
-            </tr>
-        </thead>
-
-        <tbody id="rankingBody"></tbody>
-    </table>
-
-    <div id="emptyRanking" class="center hidden">
-        <p>No participants have submitted their scores yet.</p>
-    </div>
-
-    <button class="btn primary" onclick="showPage('dashboardPage')">
-        BACK TO HOME
-    </button>
-
+  <div class="eyebrow">PARTICIPANT PERFORMANCE</div>
+  <h1>Leaderboard</h1>
+  <table>
+    <thead><tr><th>AGENT NAME</th><th>RUNNING SCORE</th></tr></thead>
+    <tbody id="rankingBody"></tbody>
+  </table>
+  <div id="emptyRanking" class="center hidden"><p>No participants have submitted their scores yet.</p></div>
+  <button class="btn primary" onclick="showPage('dashboardPage')">BACK TO HOME</button>
 </section>
 
 </main>
 
-<footer>
-    PROCESS RELATED REFRESHER © 2026
-    <br>
-    Continuous Learning. Better Customer Experience.
-</footer>
+<footer>PROCESS RELATED REFRESHER © 2026<br>Continuous Learning. Better Customer Experience.</footer>
 
 <script>
-
-/* ACCOUNT SYSTEM - TEMPORARY DEMO ONLY */
-
 let currentUser = null;
+function setCurrentUser(u){ currentUser = u; }
 
-// DAILY REFRESHER SETTINGS
+/* ===== DAILY REFRESHER: change id + cards each time you publish a new set ===== */
 window.DAILY_QUESTION = {
-    id: "2026-12-08",
-    title: "Customer Receiving Issues – OXC Webmail",
-    question: `Customer is having receiving issues with their OXC webmail. You already checked the DNS records and they are accurate and propagating.
-
-What are the other things that you would need to check to uncover the root cause? Type as many troublehooting as possible`,
-    maxScore: 10
+  id: "REFRESHER-002",
+  maxScore: 5,
+  cards: [
+    {
+      question: "What are the two email classifications for VDECK brands?\n\n(Type both answers.)",
+      display: "BOSTON and WALTHAM",
+      check: t => /\bboston\b/.test(t) && /\bwaltham\b/.test(t)
+    },
+    {
+      question: "This is the email DNS record responsible for connecting email to an email client, e.g. Outlook.",
+      display: "Autodiscover",
+      check: t => /\bauto\s*-?\s*discover\b/.test(t)
+    },
+    {
+      question: "The website is not working, but the customer does not have an active hosting with us. whoishostingthis.com shows we are the hosting provider. What needs checking?",
+      display: "Domain forwarding / web forwarding",
+      check: t => /\bforward(ing|ed|s)?\b/.test(t)
+    },
+    {
+      question: "If the customer's MX record shows mx.myregisteredsite.com, this means their account is located in..?",
+      display: "HERMES",
+      check: t => /\bhermes\b/.test(t)
+    },
+    {
+      question: "Which DNS record do we check for outgoing email authenticity errors?",
+      display: "SPF record",
+      check: t => /\bspf\b/.test(t)
+    }
+  ]
 };
+const DQ = window.DAILY_QUESTION;
 
-const DAILY_QUESTION = window.DAILY_QUESTION;
-
-function setCurrentUser(user) {
-    currentUser = user;
+function showPage(id){
+  document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0,0);
 }
 
-function getAccounts() {
-    return JSON.parse(localStorage.getItem("refresherAccounts") || "[]");
+/* ===== CARD FLOW ===== */
+let run = null; // { idx, answers:[{answer, correct}], locked }
+const progKey = () => "refProgress_" + (window.firebaseUid() || "x") + "_" + DQ.id;
+const saveProg = () => { try{ localStorage.setItem(progKey(), JSON.stringify({answers: run.answers})); }catch(e){} };
+const loadProg = () => { try{ return JSON.parse(localStorage.getItem(progKey())||"null"); }catch(e){ return null; } };
+
+function norm(s){
+  return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[–—]/g,"-").replace(/\s+/g," ").trim();
 }
 
-function saveAccounts(accounts) {
-    localStorage.setItem("refresherAccounts", JSON.stringify(accounts));
-}
-
-function showPage(pageId) {
-    document.querySelectorAll("main section").forEach(section => {
-        section.classList.add("hidden");
-    });
-
-    document.getElementById(pageId).classList.remove("hidden");
-    window.scrollTo(0, 0);
-}
-
-function register() {
-    const name = document.getElementById("registerName").value.trim();
-    const password = document.getElementById("registerPassword").value;
-
-    const error = document.getElementById("registerError");
-    error.textContent = "";
-
-    if (!name || !password.trim()) {
-        error.textContent = "Please enter your name and a non-blank password.";
-        return;
+async function startQuiz(){
+  const err = document.getElementById("dashError");
+  err.textContent = "";
+  if(!currentUser || !window.firebaseUid()){ showPage("loginPage"); return; }
+  const btn = document.getElementById("startBtn");
+  btn.disabled = true;
+  try{
+    if(await window.firebaseHasSubmitted(DQ.id)){
+      err.textContent = "You have already completed today's refresher.";
+      return;
     }
+  }catch(e){
+    err.textContent = "Unable to start right now. Please try again.";
+    return;
+  }finally{ btn.disabled = false; }
 
-    const accounts = getAccounts();
-
-    const exists = accounts.some(account =>
-        account.name.toLowerCase() === name.toLowerCase()
-    );
-
-    if (exists) {
-        error.textContent = "This username is already registered.";
-        return;
-    }
-
-    accounts.push({
-        name: name,
-        password: password
-    });
-
-    saveAccounts(accounts);
-
-    alert("Account created successfully! You may now log in.");
-
-    document.getElementById("registerName").value = "";
-    document.getElementById("registerPassword").value = "";
-
-    showPage("loginPage");
+  const saved = loadProg();
+  run = { answers: (saved && Array.isArray(saved.answers)) ? saved.answers : [], locked:false };
+  if(run.answers.length >= DQ.cards.length){ finishQuiz(); return; }
+  showCard();
+  showPage("questionPage");
 }
 
-function login() {
-    const name = document.getElementById("loginName").value.trim();
-    const password = document.getElementById("loginPassword").value;
-
-    const error = document.getElementById("loginError");
-    error.textContent = "";
-
-    if (!name || !password) {
-        error.textContent = "Please enter your username and password.";
-        return;
-    }
-
-    const accounts = getAccounts();
-
-    const account = accounts.find(account =>
-        account.name.toLowerCase() === name.toLowerCase() &&
-        account.password === password
-    );
-
-    if (!account) {
-        error.textContent = "Incorrect username or password.";
-        return;
-    }
-
-    currentUser = account.name;
-
-    document.getElementById("welcomeName").textContent =
-        "Welcome, " + currentUser + "!";
-
-    showPage("dashboardPage");
+function showCard(){
+  const i = run.answers.length, total = DQ.cards.length;
+  run.locked = false;
+  document.getElementById("cardEyebrow").textContent = "CARD " + (i+1) + " OF " + total;
+  document.getElementById("progressBar").style.width = (i/total*100) + "%";
+  document.getElementById("cardQuestion").textContent = DQ.cards[i].question;
+  const ta = document.getElementById("userAnswer");
+  ta.value = ""; ta.disabled = false;
+  document.getElementById("cardFeedback").classList.add("hidden");
+  document.getElementById("questionError").textContent = "";
+  document.getElementById("submitBtn").classList.remove("hidden");
+  document.getElementById("nextBtn").classList.add("hidden");
 }
 
-function logout() {
-    currentUser = null;
-    document.getElementById("loginPassword").value = "";
-    showPage("loginPage");
+function submitCard(){
+  if(run.locked) return;                       // no second attempts
+  const ta = document.getElementById("userAnswer");
+  const err = document.getElementById("questionError");
+  const text = ta.value.trim();
+  if(!text){ err.textContent = "Please type an answer before submitting."; return; }
+  err.textContent = "";
+
+  run.locked = true;                           // lock immediately
+  ta.disabled = true;
+  document.getElementById("submitBtn").classList.add("hidden");
+
+  const i = run.answers.length, card = DQ.cards[i];
+  const correct = !!card.check(norm(text));
+  run.answers.push({ answer: text, correct });
+  saveProg();                                  // survives a refresh, so it can't be retried
+
+  const fb = document.getElementById("cardFeedback");
+  fb.className = "feedback " + (correct ? "ok" : "bad");
+  fb.innerHTML = "";
+  const b = document.createElement("strong");
+  b.textContent = correct ? "Correct! +1 point" : "Incorrect. +0 points";
+  fb.appendChild(b);
+  if(!correct){
+    fb.appendChild(document.createElement("br"));
+    fb.appendChild(document.createTextNode("Correct answer: " + card.display));
+  }
+
+  const last = run.answers.length >= DQ.cards.length;
+  const nb = document.getElementById("nextBtn");
+  nb.textContent = last ? "SEE FINAL SCORE" : "NEXT CARD";
+  nb.classList.remove("hidden");
+  document.getElementById("progressBar").style.width = (run.answers.length/DQ.cards.length*100) + "%";
 }
 
-/* QUESTION AND ANSWER SYSTEM */
+function nextCard(){
+  if(run.answers.length >= DQ.cards.length){ finishQuiz(); return; }
+  showCard();
+}
 
-
-
-
-
-const correctAnswers = [
-
-    // 1. Email forwarding
-    {
-        name: "Email forwarding",
-        patterns: [
-            /\b(check|verify|review|inspect|confirm)\b.{0,50}\b(email|mail|message)?\s*forward(ing)?\b/i,
-            /\b(email|mail|message)\s+forward(ing)?\b/i,
-            /\bautomatic(ally)?\s+forward(ing)?\b/i,
-            /\bredirect(ion|ing)?\s+(incoming\s+)?(emails|messages|mail)\b/i
-        ]
-    },
-
-    // 2. Email filters and inbox rules
-    {
-        name: "Email filters and inbox rules",
-        patterns: [
-            /\b(check|review|inspect|refresh|update|verify|disable|remove)\b.{0,50}\b(filter|filters|rules|inbox rules)\b/i,
-            /\b(email|mail|message)\s+filters?\b/i,
-            /\binbox rules\b/i,
-            /\bfilters?\s+(deleting|moving|redirecting)\s+(incoming\s+)?emails?\b/i
-        ]
-    },
-
-    // 3. Mailbox permissions
-    {
-        name: "Mailbox permissions",
-        patterns: [
-            /\b(check|verify|review|inspect)\b.{0,50}\b(permission|permissions|access rights|access privileges)\b/i,
-            /\b(mailbox|email|account)\s+permissions?\b/i,
-            /\bdelegated access\b/i,
-            /\bCMC\b.{0,30}\b(permission|permissions|access)\b/i
-        ]
-    },
-
-    // 4. Domain WHOIS lock status
-    {
-        name: "Domain WHOIS lock status",
-        patterns: [
-            /\b(check|verify|review|inspect)\b.{0,50}\b(WHOIS|domain|registrar)\b.{0,35}\b(lock|locked|status|transfer)\b/i,
-            /\b(domain|WHOIS|registrar)\s+(lock|locked|transfer lock)\b/i,
-            /\bclientTransferProhibited\b/i
-        ]
-    },
-
-    // 5. Test email delivery and sender errors
-    {
-        name: "Test email delivery and sender errors",
-        patterns: [
-            /\b(send|perform|conduct|run)\b.{0,35}\b(test|testing)\b.{0,25}\b(email|message|delivery)\b/i,
-            /\b(test|testing)\b.{0,25}\b(email|message|delivery)\b/i,
-            /\b(bounceback|bounce back|non[- ]delivery report|NDR|delivery failure|failed delivery)\b/i,
-            /\b(sender|customer)\b.{0,35}\b(error|rejection|bounceback|bounce back)\b/i,
-            /\b(error|rejection)\b.{0,35}\b(sender|sending|delivery)\b/i
-        ]
-    },
-
-    // 6. POP3 email client settings
-    {
-        name: "POP3 email client settings",
-        patterns: [
-            /\bPOP3?\b.{0,40}\b(settings|server|configuration|setup)\b/i,
-            /\b(settings|server|configuration|setup)\b.{0,40}\bPOP3?\b/i,
-            /\bleave (a )?copy (of messages )?on (the )?server\b/i,
-            /\bkeep (a )?copy (of messages )?on (the )?server\b/i,
-            /\bmessages? (being )?(removed|deleted) from (the )?server\b/i
-        ]
-    },
-
-    // 7. Mailbox storage and quota
-    {
-        name: "Mailbox storage and quota",
-        patterns: [
-            /\b(check|verify|review|inspect)\b.{0,45}\b(storage|quota|capacity|space|usage)\b/i,
-            /\b(mailbox|email|webmail)\s+(storage|quota|capacity|space|usage)\b/i,
-            /\b(mailbox|email account)\b.{0,25}\b(full|out of space|over quota)\b/i,
-            /\b(storage|quota)\b.{0,25}\b(limit|exceeded|full)\b/i
-        ]
-    },
-
-    
-    // 8. Verify mailbox product status
-    {
-        name: "Mailbox product status",
-        patterns: [
-            /\b(check|verify|review|confirm)\b.{0,50}\b(mailbox|email|domain)\b.{0,35}\b(status|active|expired|suspended|inactive)\b/i,
-
-            /\b(mailbox|email)\s+(service|product|subscription)\b.{0,30}\b(active|expired|inactive|suspended)\b/i,
-
-            /\b(active|expired|inactive|suspended)\b.{0,30}\b(mailbox|email service|subscription)\b/i,
-
-            /\b(billing|renewal)\s+(issue|problem|status)\b/i,
-
-            /\b(check|verify|confirm|review)\b.{0,60}\b(services?|products?)\b.{0,30}\b(active|expired|inactive|suspended)\b/i
-        ]
-    },
-
-    // 9. Conversation View
-    {
-        name: "Conversation View",
-        patterns: [
-            /\b(check|review|disable|turn off|uncheck|change|adjust)\b.{0,40}\bconversation view\b/i,
-            /\bconversation view\b/i,
-            /\b(threaded view|email threading|message threading|conversation mode)\b/i,
-            /\b(messages|emails)\s+(are )?grouped together\b/i
-        ]
-    },
-
-    // 10. Verify correct mailbox access
-    {
-        name: "Correct mailbox access",
-        patterns: [
-            /\b(verify|check|confirm)\b.{0,45}\b(correct|right|intended)\b.{0,25}\b(mailbox|email address|email account)\b/i,
-            /\b(correct|right|wrong|incorrect)\s+(mailbox|email address|email account)\b/i,
-            /\b(mailbox|email account)\s+(being accessed|currently accessed)\b/i,
-            /\b(customer|user)\b.{0,30}\b(accessing|using)\b.{0,25}\b(wrong|incorrect|different)\b.{0,20}\b(mailbox|account)\b/i
-        ]
-    }
-
-];
-
-
-function startQuiz() {
-    document.getElementById("userAnswers").value = "";
-
-    document.getElementById("questionError").textContent = "";
-
-    document.getElementById("dailyQuestionTitle").textContent =
-        DAILY_QUESTION.title;
-
-    document.getElementById("dailyQuestionText").textContent =
-        DAILY_QUESTION.question;
-
+async function finishQuiz(){
+  const score = run.answers.filter(a => a.correct).length;
+  const err = document.getElementById("questionError");
+  try{
+    await window.firebaseSaveScore(currentUser, score, run.answers);
+    try{ localStorage.removeItem(progKey()); }catch(e){}
+    document.getElementById("finalScore").textContent = score + " / " + DQ.maxScore;
+    const m = score === DQ.maxScore ? "Excellent! You've mastered today's process!"
+      : score >= DQ.maxScore*0.7 ? "Great job! You have a good understanding of the process."
+      : score >= DQ.maxScore*0.4 ? "Good effort! A little more review will help."
+      : "Keep practicing! Every refresher is an opportunity to learn.";
+    document.getElementById("scoreMessage").textContent = m;
+    showPage("resultPage");
+    launchConfetti();
+  }catch(e){
+    console.error("Submission error:", e);
     showPage("questionPage");
+    document.getElementById("userAnswer").disabled = true;
+    document.getElementById("submitBtn").classList.add("hidden");
+    const nb = document.getElementById("nextBtn");
+    nb.textContent = "RETRY SAVING SCORE"; nb.classList.remove("hidden");
+    err.textContent = (e.message||"").includes("already submitted")
+      ? "You have already completed today's refresher."
+      : "Unable to save your score. Your answers are kept, so tap the button to try again.";
+  }
 }
 
-function normalize(text) {
-    return text.toLowerCase()
-        .replace(/[^a-z0-9\s]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-}
-
-
-function calculateScore(input) {
-
-    const answer = input
-        .toLowerCase()
-        .replace(/[’‘]/g, "'")
-        .replace(/[–—]/g, "-")
-        .replace(/\s+/g, " ")
-        .trim();
-
-    let score = 0;
-
-    const matchedCategories = [];
-
-    correctAnswers.forEach(category => {
-
-        const matched = category.patterns.some(pattern =>
-            pattern.test(answer)
-        );
-
-        if (matched) {
-            score++;
-            matchedCategories.push(category.name);
-        }
-
-    });
-
-    return Math.min(score, DAILY_QUESTION.maxScore);
-}
-
-
-async function submitQuiz() {
-
-    if (!currentUser) {
-        showPage("loginPage");
-        return;
+/* ===== LEADERBOARD ===== */
+async function showRanking(){
+  const body = document.getElementById("rankingBody"), empty = document.getElementById("emptyRanking");
+  body.innerHTML = "";
+  try{
+    const scores = await window.firebaseGetScores();
+    if(!scores.length){ empty.classList.remove("hidden"); }
+    else{
+      empty.classList.add("hidden");
+      scores.forEach(item => {
+        const row = document.createElement("tr"), n = document.createElement("td"), s = document.createElement("td");
+        n.textContent = item.name; s.textContent = item.score;
+        row.append(n, s); body.appendChild(row);
+      });
     }
-
-    const input = document.getElementById("userAnswers").value.trim();
-    const errorBox = document.getElementById("questionError");
-
-    if (!input) {
-        errorBox.textContent =
-            "Please enter at least one answer before submitting.";
-        return;
-    }
-
-    const score = calculateScore(input);
-    const maxScore = DAILY_QUESTION.maxScore;
-
-    errorBox.textContent = "";
-
-    try {
-        await window.firebaseSaveScore(currentUser, score, input);
-
-        document.getElementById("finalScore").textContent =
-            score + " / " + maxScore;
-
-        let message = "";
-
-        if (score === maxScore) {
-            message = "Excellent! You've mastered today's process!";
-        } else if (score >= maxScore * 0.7) {
-            message = "Great job! You have a good understanding of the process.";
-        } else if (score >= maxScore * 0.4) {
-            message = "Good effort! A little more review will help.";
-        } else {
-            message = "Keep practicing! Every refresher is an opportunity to learn.";
-        }
-
-        document.getElementById("scoreMessage").textContent = message;
-
-        showPage("resultPage");
-        launchConfetti();
-
-    } catch (error) {
-
-        console.error("Submission error:", error);
-
-        if (error.message.includes("already submitted")) {
-            errorBox.textContent =
-                "You have already submitted today's Daily Refresher.";
-        } else {
-            errorBox.textContent =
-                "Unable to save your submission. Please try again.";
-        }
-    }
+    showPage("rankingPage");
+  }catch(e){
+    console.error("Leaderboard error:", e);
+    alert("Unable to load the leaderboard. Please try again.");
+  }
 }
 
-/* RANKING SYSTEM */
-
-function getScores() {
-    return JSON.parse(localStorage.getItem("refresherScores") || "[]");
+function launchConfetti(){
+  const colors = ["#0B4A3F","#12685D","#D9E3DD","#EDF3EF","#9DB8AD"];
+  for(let i=0;i<110;i++){
+    const p = document.createElement("div");
+    p.className = "confetti";
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    const a = Math.random()*Math.PI*2, d = 100 + Math.random()*400;
+    p.style.setProperty("--x", Math.cos(a)*d + "px");
+    p.style.setProperty("--y", Math.sin(a)*d + "px");
+    p.style.animationDelay = Math.random()*0.3 + "s";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 2500);
+  }
 }
-
-function saveScore(name, score) {
-
-    let scores = getScores();
-
-    const existing = scores.find(item =>
-        item.name.toLowerCase() === name.toLowerCase()
-    );
-
-    if (existing) {
-        existing.score = score;
-    } else {
-        scores.push({
-            name: name,
-            score: score
-        });
-    }
-
-    localStorage.setItem("refresherScores", JSON.stringify(scores));
-}
-
-async function showRanking() {
-    const body = document.getElementById("rankingBody");
-    const empty = document.getElementById("emptyRanking");
-
-    body.innerHTML = "";
-
-    try {
-        const scores = await window.firebaseGetScores();
-
-        if (scores.length === 0) {
-            empty.classList.remove("hidden");
-        } else {
-            empty.classList.add("hidden");
-
-            scores.forEach(item => {
-                const row = document.createElement("tr");
-
-                const nameCell = document.createElement("td");
-                nameCell.textContent = item.name;
-
-                const scoreCell = document.createElement("td");
-                scoreCell.textContent = item.score;
-
-                row.append(nameCell, scoreCell);
-                body.appendChild(row);
-            });
-        }
-
-        showPage("rankingPage");
-
-    } catch (error) {
-        console.error("Leaderboard error:", error);
-        alert("Unable to load the leaderboard. Please try again.");
-    }
-}
-
-/* CONFETTI ANIMATION */
-
-function launchConfetti() {
-
-    const colors = [
-        "#4B5A3C",
-        "#0F5B4A",
-        "#E4E3DE",
-        "#D6A84F",
-        "#FFFFFF"
-    ];
-
-    for (let i = 0; i < 110; i++) {
-
-        const piece = document.createElement("div");
-
-        piece.className = "confetti";
-
-        piece.style.background =
-            colors[Math.floor(Math.random() * colors.length)];
-
-        const angle = Math.random() * Math.PI * 2;
-        const distance = 100 + Math.random() * 400;
-
-        const x = Math.cos(angle) * distance;
-        const y = Math.sin(angle) * distance;
-
-        piece.style.setProperty("--x", x + "px");
-        piece.style.setProperty("--y", y + "px");
-
-        piece.style.animationDelay = Math.random() * 0.3 + "s";
-
-        document.body.appendChild(piece);
-
-        setTimeout(() => piece.remove(), 2500);
-    }
-}
-
-function backToDashboard() {
-    showPage("dashboardPage");
-}
-
 </script>
 
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, getDocs, collection, query, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-    import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  deleteUser
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-    import {
-  getFirestore,
-  doc,
-  setDoc,
-  getDoc,
-  getDocs,
-  collection,
-  query,
-  orderBy,
-  serverTimestamp,
-  runTransaction
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-// FIREBASE CONFIGURATION
 const firebaseConfig = {
-    apiKey: "AIzaSyDHNzltIzymgYNK8dlQFd1SZth0YsmAz-A",
-    authDomain: "refresher-36b7d.firebaseapp.com",
-    projectId: "refresher-36b7d",
-    storageBucket: "refresher-36b7d.firebasestorage.app",
-    messagingSenderId: "743675354564",
-    appId: "1:743675354564:web:4e2a61644892a069631891"
+  apiKey: "AIzaSyDHNzltIzymgYNK8dlQFd1SZth0YsmAz-A",
+  authDomain: "refresher-36b7d.firebaseapp.com",
+  projectId: "refresher-36b7d",
+  storageBucket: "refresher-36b7d.firebasestorage.app",
+  messagingSenderId: "743675354564",
+  appId: "1:743675354564:web:4e2a61644892a069631891"
 };
-
-// INITIALIZE FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-    
-// REGISTRATION WITH UNIQUE AGENT NAME
-window.firebaseRegister = async function () {
+window.firebaseUid = () => auth.currentUser ? auth.currentUser.uid : null;
 
-    const name = document.getElementById("registerName").value.trim();
-    const email = document.getElementById("registerEmail").value.trim();
-    const password = document.getElementById("registerPassword").value;
-
-    const error = document.getElementById("registerError");
-    error.textContent = "";
-
-    if (!name || !email || !password.trim()) {
-        error.textContent = "Please complete all fields.";
-        return;
-    }
-
-    const nameKey = name.toLowerCase().replace(/\s+/g, "-");
-
-    let newUser = null;
-
-    try {
-
-        // Create Firebase email/password account
-        const result = await createUserWithEmailAndPassword(
-            auth, email, password
-        );
-
-        newUser = result.user;
-
-        // Reserve the selected agent name
-        await runTransaction(db, async (transaction) => {
-
-            const nameRef = doc(db, "agentNames", nameKey);
-            const agentRef = doc(db, "agents", newUser.uid);
-
-            const nameSnapshot = await transaction.get(nameRef);
-
-            if (nameSnapshot.exists()) {
-                throw new Error("AGENT_NAME_TAKEN");
-            }
-
-            transaction.set(nameRef, {
-                uid: newUser.uid,
-                name: name
-            });
-
-            transaction.set(agentRef, {
-                name: name,
-                nameKey: nameKey,
-                email: email,
-                createdAt: new Date().toISOString()
-            });
-
-        });
-
-        alert("Account created successfully! You may now log in.");
-
-        document.getElementById("registerName").value = "";
-        document.getElementById("registerEmail").value = "";
-        document.getElementById("registerPassword").value = "";
-
-        showPage("loginPage");
-
-    } catch (err) {
-
-        console.error("Registration error:", err);
-
-        // Remove the newly created account if registration failed
-        if (newUser) {
-            try {
-                await deleteUser(newUser);
-            } catch (deleteError) {
-                console.error("Account cleanup error:", deleteError);
-            }
-        }
-
-        if (err.message === "AGENT_NAME_TAKEN") {
-            error.textContent =
-                "This agent name has already been registered. Please select another name.";
-        } else {
-            error.textContent = err.message;
-        }
-    }
-};
-
-
- 
-// LOGIN
-window.firebaseLogin = async function () {
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-
-    const error = document.getElementById("loginError");
-    error.textContent = "";
-
-    if (!email || !password) {
-        error.textContent = "Please enter your email and password.";
-        return;
-    }
-
-    try {
-        const result = await signInWithEmailAndPassword(
-            auth, email, password
-        );
-
-        const profile = await getDoc(
-            doc(db, "agents", result.user.uid)
-        );
-
-        const agentName = profile.exists()
-            ? profile.data().name
-            : email;
-
-        setCurrentUser(agentName);
-
-        document.getElementById("welcomeName").textContent =
-            "Welcome, " + agentName + "!";
-
-        showPage("dashboardPage");
-
-    } catch (err) {
-
-        if (err.code === "auth/user-not-found") {
-            error.textContent =
-                "You don't have an account yet. Please create an account first.";
-
-        } else if (err.code === "auth/invalid-credential") {
-    error.textContent =
-        "Unable to log in. Please check your email and password, or create an account if you haven't registered yet.";
-
-        } else if (err.code === "auth/wrong-password") {
-            error.textContent =
-                "Incorrect password. Please try again.";
-
-        } else if (err.code === "auth/invalid-email") {
-            error.textContent =
-                "Please enter a valid email address.";
-
-        } else {
-            error.textContent =
-                "Unable to log in. Please try again later.";
-        }
-    }
-};
-
-
-    // LOGOUT
-    window.firebaseLogout = async function () {
-        await signOut(auth);
-        setCurrentUser(null);
-        document.getElementById("loginPassword").value = "";
-        showPage("loginPage");
-    };
-
-
-// SAVE DAILY SUBMISSION TO FIRESTORE
-window.firebaseSaveScore = async function (name, score, answer) {
-    const user = auth.currentUser;
-
-    if (!user) {
-        throw new Error("No authenticated user.");
-    }
-
-    const questionId = window.DAILY_QUESTION.id;
-    const submissionId = `${user.uid}_${questionId}`;
-
-    const submissionRef = doc(db, "submissions", submissionId);
-
-    // Check whether the agent already submitted this question
-    const existingSubmission = await getDoc(submissionRef);
-
-    if (existingSubmission.exists()) {
-        throw new Error("You have already submitted this daily refresher.");
-    }
-
-    // Save the score and original answer
-    await setDoc(submissionRef, {
-        uid: user.uid,
-        name: name,
-        answer: answer,
-        questionId: questionId,
-        score: score,
-        maxScore: window.DAILY_QUESTION.maxScore,
-        submittedAt: serverTimestamp()
+window.firebaseRegister = async function(){
+  const name = document.getElementById("registerName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+  const error = document.getElementById("registerError");
+  error.textContent = "";
+  if(!name || !email || !password.trim()){ error.textContent = "Please complete all fields."; return; }
+  const nameKey = name.toLowerCase().replace(/\s+/g,"-");
+  let newUser = null;
+  try{
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    newUser = result.user;
+    await runTransaction(db, async tx => {
+      const nameRef = doc(db,"agentNames",nameKey), agentRef = doc(db,"agents",newUser.uid);
+      if((await tx.get(nameRef)).exists()) throw new Error("AGENT_NAME_TAKEN");
+      tx.set(nameRef,{uid:newUser.uid,name:name});
+      tx.set(agentRef,{name:name,nameKey:nameKey,email:email,createdAt:new Date().toISOString()});
     });
+    alert("Account created successfully! You may now log in.");
+    document.getElementById("registerName").value = "";
+    document.getElementById("registerEmail").value = "";
+    document.getElementById("registerPassword").value = "";
+    showPage("loginPage");
+  }catch(err){
+    console.error("Registration error:", err);
+    if(newUser){ try{ await deleteUser(newUser); }catch(e){ console.error("Account cleanup error:", e); } }
+    error.textContent = err.message === "AGENT_NAME_TAKEN"
+      ? "This agent name has already been registered. Please select another name." : err.message;
+  }
 };
 
-
-// GET LEADERBOARD WITH RUNNING SCORES
-window.firebaseGetScores = async function () {
-
-    const submissionsQuery = query(
-        collection(db, "submissions")
-    );
-
-    const snapshot = await getDocs(submissionsQuery);
-
-    const agentScores = {};
-
-    snapshot.docs.forEach(document => {
-        const submission = document.data();
-        const uid = submission.uid;
-
-        if (!agentScores[uid]) {
-            agentScores[uid] = {
-                uid: uid,
-                name: submission.name,
-                score: 0
-            };
-        }
-
-        agentScores[uid].score += Number(submission.score) || 0;
-    });
-
-    return Object.values(agentScores).sort(
-        (a, b) => b.score - a.score
-    );
+window.firebaseLogin = async function(){
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const error = document.getElementById("loginError");
+  error.textContent = "";
+  if(!email || !password){ error.textContent = "Please enter your email and password."; return; }
+  try{
+    const result = await signInWithEmailAndPassword(auth, email, password);
+    const profile = await getDoc(doc(db,"agents",result.user.uid));
+    const agentName = profile.exists() ? profile.data().name : email;
+    setCurrentUser(agentName);
+    document.getElementById("welcomeName").textContent = "Welcome, " + agentName + "!";
+    document.getElementById("dashError").textContent = "";
+    showPage("dashboardPage");
+  }catch(err){
+    if(err.code === "auth/user-not-found") error.textContent = "You don't have an account yet. Please create an account first.";
+    else if(err.code === "auth/invalid-credential") error.textContent = "Unable to log in. Please check your email and password, or create an account if you haven't registered yet.";
+    else if(err.code === "auth/wrong-password") error.textContent = "Incorrect password. Please try again.";
+    else if(err.code === "auth/invalid-email") error.textContent = "Please enter a valid email address.";
+    else error.textContent = "Unable to log in. Please try again later.";
+  }
 };
-    
-    console.log("Firebase connected successfully!");
+
+window.firebaseLogout = async function(){
+  await signOut(auth);
+  setCurrentUser(null);
+  document.getElementById("loginPassword").value = "";
+  showPage("loginPage");
+};
+
+window.firebaseHasSubmitted = async function(questionId){
+  const user = auth.currentUser;
+  if(!user) throw new Error("No authenticated user.");
+  return (await getDoc(doc(db,"submissions",`${user.uid}_${questionId}`))).exists();
+};
+
+// Saves the final result once per agent per refresher set
+window.firebaseSaveScore = async function(name, score, answers){
+  const user = auth.currentUser;
+  if(!user) throw new Error("No authenticated user.");
+  const questionId = window.DAILY_QUESTION.id;
+  const ref = doc(db,"submissions",`${user.uid}_${questionId}`);
+  if((await getDoc(ref)).exists()) throw new Error("You have already submitted this daily refresher.");
+  await setDoc(ref,{
+    uid: user.uid,
+    name: name,
+    questionId: questionId,
+    score: score,
+    maxScore: window.DAILY_QUESTION.maxScore,
+    answers: answers,
+    submittedAt: serverTimestamp()
+  });
+};
+
+window.firebaseGetScores = async function(){
+  const snapshot = await getDocs(query(collection(db,"submissions")));
+  const totals = {};
+  snapshot.docs.forEach(d => {
+    const s = d.data();
+    if(!totals[s.uid]) totals[s.uid] = {uid:s.uid,name:s.name,score:0};
+    totals[s.uid].score += Number(s.score) || 0;
+  });
+  return Object.values(totals).sort((a,b) => b.score - a.score);
+};
+
+console.log("Firebase connected successfully!");
 </script>
 </body>
 </html>
