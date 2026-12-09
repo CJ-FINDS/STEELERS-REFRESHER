@@ -823,15 +823,20 @@ const correctAnswers = [
         ]
     },
 
+    
     // 8. Verify mailbox product status
     {
         name: "Mailbox product status",
         patterns: [
             /\b(check|verify|review|confirm)\b.{0,50}\b(mailbox|email|domain)\b.{0,35}\b(status|active|expired|suspended|inactive)\b/i,
+
             /\b(mailbox|email)\s+(service|product|subscription)\b.{0,30}\b(active|expired|inactive|suspended)\b/i,
+
             /\b(active|expired|inactive|suspended)\b.{0,30}\b(mailbox|email service|subscription)\b/i,
-            /\b(billing|renewal)\s+(issue|problem|status)\b/i
-            /\b(check|verify|confirm|review)\b.{0,60}\b(services?|products?)\b.{0,30}\b(active|expired|inactive|suspended)\b/i,
+
+            /\b(billing|renewal)\s+(issue|problem|status)\b/i,
+
+            /\b(check|verify|confirm|review)\b.{0,60}\b(services?|products?)\b.{0,30}\b(active|expired|inactive|suspended)\b/i
         ]
     },
 
